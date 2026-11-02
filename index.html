@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2eee1" />
+    <script>
+      // apply a saved "Night Edition" choice before first paint (no light flash)
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#151412');
+        }
+      } catch (e) {}
+    </script>
+    <title>Chandra Prakash Singh — Software Developer</title>
+    <meta
+      name="description"
+      content="Chandra Prakash Singh — Software Developer & Web Enthusiast from Greater Noida, India. Building modern, scalable and user-friendly web applications."
+    />
+    <meta name="author" content="Chandra Prakash Singh" />
+
+    <!-- link previews (WhatsApp, LinkedIn, X, Slack…) — set VITE_SITE_URL in .env -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chandra Prakash Singh" />
+    <meta property="og:title" content="Chandra Prakash Singh — Software Developer" />
+    <meta
+      property="og:description"
+      content="Software Developer & Web Enthusiast from Greater Noida, India. Building modern, scalable and user-friendly web applications."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chandra Prakash Singh — Software Developer Building Digital Experiences" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chandra Prakash Singh — Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Software Developer & Web Enthusiast building modern, scalable and user-friendly web applications."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=DM+Serif+Display:ital@0;1&family=Mrs+Saint+Delafield&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chandra Prakash Singh",
+        "jobTitle": "Software Developer",
+        "email": "mailto:chandraprakashsingh281@gmail.com",
+        "telephone": "+91 8920480415",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Greater Noida",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "knowsAbout": ["React", "Next.js", "Tailwind CSS", "JavaScript", "Node.js", "Express.js", "Python", "MongoDB", "MySQL", "PostgreSQL"]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding: 2rem; font-family: Georgia, serif">
+        Chandra Prakash Singh — Software Developer. Please enable JavaScript to view this portfolio, or email
+        chandraprakashsingh281@gmail.com.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

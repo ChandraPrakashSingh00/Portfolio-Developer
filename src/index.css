@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2eee1;
+  --color-paper-light: #f7f4ea;
+  --color-paper-dark: #e6e1d3;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #45423b;
+  --color-muted: #67635b;
+  --color-rule: #cdc6b5;
+  --color-accent: #be2a33;
+  --color-accent-dark: #9f1f28;
+  /* accent for text on inverted (bg-ink) surfaces, where the normal accent lacks contrast */
+  --color-accent-invert: #ef7a80;
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-signature: "Mrs Saint Delafield", "Brush Script MT", cursive;
+}
+
+/* "Night Edition" — every utility reads these variables, so swapping them re-themes the site */
+[data-theme='dark'] {
+  --color-paper: #151412;
+  --color-paper-light: #1d1b18;
+  --color-paper-dark: #26231f;
+  --color-ink: #ece6d6;
+  --color-ink-soft: #bfb8a8;
+  --color-muted: #9a9384;
+  --color-rule: #3b3832;
+  --color-accent: #e8656c;
+  --color-accent-dark: #f08389;
+  --color-accent-invert: #a51f28;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    /* subtle newsprint grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+  }
+
+  [data-theme='dark'] body {
+    /* light-on-dark text reads heavier; trim the default weight a touch */
+    font-weight: 370;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper-light);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+
+/* hero art (Home): printed red sun behind the cut-out portrait */
+.hero-sun {
+  background: #c4363c;
+}
+
+[data-theme='dark'] .hero-sun {
+  background: #b3323a;
+}
+
+/* on dark paper, tone the photo down a touch so it doesn't glare */
+[data-theme='dark'] .hero-portrait {
+  filter: brightness(0.94);
+}
+
+/* newspaper ticker (Home) — the track holds the list twice, so -50% loops seamlessly */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 48s linear infinite;
+}
+
+.ticker-track:hover,
+.ticker-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* hackathon dial (Home): the accent ring sweeps a full 24 hours once the card is revealed */
+.hour-dial-arc {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.3s;
+}
+
+.reveal-scroll[data-visible] .hour-dial-arc {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hour-dial-arc {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+/* theme switch: a quick cross-fade instead of the default */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* below-the-fold blocks rise in once, the first time they scroll into view (see Layout) */
+.reveal-scroll {
+  opacity: 0;
+}
+
+.reveal-scroll[data-visible] {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-scroll[data-visible],
+  .ticker-track {
+    animation: none;
+  }
+  .reveal-scroll {
+    opacity: 1;
+  }
+}
