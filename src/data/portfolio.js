@@ -32,7 +32,7 @@ export const profile = {
   location: 'Greater Noida, India',
   locationFull: 'Greater Noida, U.P., India',
   email: 'chandraprakashsingh281@gmail.com',
-  phone: '+91 8920480415',
+  phone: '+91 8810503029',
   whatsapp: '+91 8810503029',
   education: 'B.C.A (Computer Application)',
   languages: 'Hindi, English',
