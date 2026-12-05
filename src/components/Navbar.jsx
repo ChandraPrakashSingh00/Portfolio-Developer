@@ -47,7 +47,7 @@ function useStickyBar(sentinelRef, progressRef, pathname) {
 
 // The underline sits just under the label — never on the bar's rules or the progress line.
 const desktopLink = ({ isActive }) =>
-  `relative py-1 text-[13.5px] transition-colors duration-200 hover:text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none ${
+  `relative py-1 text-[13.5px] transition-colors duration-200 hover:text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-accent after:shadow-[0_0_8px_var(--color-accent)] after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none ${
     isActive ? 'text-accent after:scale-x-100' : 'text-ink after:scale-x-0'
   }`;
 
@@ -75,7 +75,7 @@ export default function Navbar() {
       <div
         className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none ${
           stuck
-            ? 'border-ink/10 bg-paper/90 shadow-[0_12px_30px_-24px_rgba(0,0,0,0.55)] backdrop-blur-md'
+            ? 'border-accent/15 bg-paper/85 shadow-[0_12px_30px_-24px_rgba(0,0,0,0.55)] backdrop-blur-md'
             : 'border-transparent'
         }`}
       >
@@ -100,7 +100,7 @@ export default function Navbar() {
                 aria-label={`${profile.name} — Home`}
                 className={`${swap(stuck, 'translate-y-2')} group flex min-w-0 items-center gap-2.5 text-ink`}
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center border border-ink font-display text-[14px] leading-none transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper-light">
+                <span className="grid h-8 w-8 shrink-0 place-items-center border border-ink font-display text-[14px] leading-none transition group-hover:border-neon group-hover:bg-neon group-hover:text-night group-hover:shadow-neon">
                   CP
                 </span>
                 <span className="truncate font-display text-[17px] leading-none sm:text-[19px]">{profile.name}</span>
@@ -124,7 +124,7 @@ export default function Navbar() {
               <ThemeToggle className="hidden sm:grid" />
               <Link
                 to="/contact"
-                className="group hidden items-center gap-2 bg-ink px-4 py-2 text-[12px] font-semibold tracking-wide text-paper-light transition-colors hover:bg-accent sm:inline-flex"
+                className="group hidden items-center gap-2 bg-ink px-4 py-2 text-[12px] font-semibold tracking-wide text-paper-light transition-[background-color,color,box-shadow] duration-200 hover:bg-neon hover:text-night hover:shadow-neon sm:inline-flex"
               >
                 Let&apos;s Talk
                 <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -149,7 +149,7 @@ export default function Navbar() {
           ref={progressRef}
           aria-hidden="true"
           style={{ transform: 'scaleX(0)' }}
-          className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent transition-opacity duration-300 ${
+          className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-neon shadow-[0_0_10px_var(--color-neon)] transition-opacity duration-300 ${
             stuck ? 'opacity-100' : 'opacity-0'
           }`}
         />

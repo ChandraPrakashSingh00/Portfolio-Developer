@@ -1,16 +1,15 @@
 import { useSyncExternalStore } from 'react';
 
 /*
- * Light ("Morning Edition") is the default; a visitor's choice of dark ("Night Edition")
+ * The neon night theme is the default; a visitor's choice of light ("Day Edition")
  * is remembered. index.html applies the saved theme before first paint to avoid a flash.
  */
-const THEME_COLORS = { light: '#f2eee1', dark: '#151412' };
+const THEME_COLORS = { light: '#f6f6f3', dark: '#080808' };
 const listeners = new Set();
 
-const readTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+const readTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
 export function setTheme(theme) {
-  
   const apply = () => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
@@ -33,5 +32,5 @@ function subscribe(listener) {
 }
 
 export function useTheme() {
-  return useSyncExternalStore(subscribe, readTheme, () => 'light');
+  return useSyncExternalStore(subscribe, readTheme, () => 'dark');
 }

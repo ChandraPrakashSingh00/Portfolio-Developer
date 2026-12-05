@@ -58,7 +58,7 @@ function ExperienceItem({ job, number, index }) {
       <div className="flex items-center gap-5 md:block">
         <span
           aria-hidden="true"
-          className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-ink)] opacity-60"
+          className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-accent)] opacity-80"
         >
           {String(number).padStart(2, '0')}
         </span>

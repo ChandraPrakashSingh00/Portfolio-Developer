@@ -21,7 +21,7 @@ export default function Home() {
               className="reveal mt-4 font-display text-[clamp(2.5rem,4.4vw,3.85rem)] leading-[1.04] tracking-[-0.015em]"
               style={{ '--d': 1 }}
             >
-              Software Developer Building Digital Experiences.
+              Software Developer Building <span className="shine-text">Digital Experiences.</span>
             </h1>
 
             <p className="reveal mt-6 max-w-120 text-[15px] leading-relaxed text-ink-soft md:text-base" style={{ '--d': 2 }}>
@@ -62,7 +62,7 @@ export default function Home() {
               {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-1.5 text-xs text-ink-soft">{stat.label}</dt>
-                  <dd className="font-display text-[2.4rem] leading-none text-ink">{stat.value}</dd>
+                  <dd className="font-display text-[2.4rem] leading-none text-accent">{stat.value}</dd>
                 </div>
               ))}
             </dl>

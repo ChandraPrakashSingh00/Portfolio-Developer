@@ -1,17 +1,33 @@
 @import "tailwindcss";
 
+/*
+ * Palette: Neon Lime #B8FF00 · Pure White #FFFFFF · Deep Black #080808 · Dark Gray #242424.
+ * The neon night theme is the default; every utility reads these variables, so the
+ * [data-theme='light'] block below re-themes the whole site.
+ */
 @theme {
-  --color-paper: #f2eee1;
-  --color-paper-light: #f7f4ea;
-  --color-paper-dark: #e6e1d3;
-  --color-ink: #1b1a17;
-  --color-ink-soft: #45423b;
-  --color-muted: #67635b;
-  --color-rule: #cdc6b5;
-  --color-accent: #be2a33;
-  --color-accent-dark: #9f1f28;
-  /* accent for text on inverted (bg-ink) surfaces, where the normal accent lacks contrast */
-  --color-accent-invert: #ef7a80;
+  --color-paper: #080808;
+  --color-paper-light: #111111;
+  --color-paper-dark: #1a1a1a;
+  --color-ink: #ffffff;
+  --color-ink-soft: #bdbdbd;
+  --color-muted: #8f8f8f;
+  --color-rule: #242424;
+  /* accent for text, links and small marks */
+  --color-accent: #b8ff00;
+  --color-accent-dark: #d4ff66;
+  /* surface for blocks "printed in reverse" (ticker, special report, closing band) */
+  --color-panel: #121212;
+  /* form errors (lime can't signal a problem) */
+  --color-danger: #ff6b6b;
+
+  /* fixed brand colours: the same in both themes */
+  --color-neon: #b8ff00;
+  --color-neon-soft: #d4ff66;
+  --color-night: #080808;
+
+  --shadow-neon: 0 0 28px -6px color-mix(in oklab, #b8ff00 70%, transparent);
+  --shadow-lift: 0 24px 60px -30px color-mix(in oklab, #b8ff00 45%, transparent);
 
   --font-display: "DM Serif Display", Georgia, serif;
   --font-serif: "Source Serif 4", Georgia, serif;
@@ -19,50 +35,89 @@
   --font-signature: "Mrs Saint Delafield", "Brush Script MT", cursive;
 }
 
-/* "Night Edition" — every utility reads these variables, so swapping them re-themes the site */
-[data-theme='dark'] {
-  --color-paper: #151412;
-  --color-paper-light: #1d1b18;
-  --color-paper-dark: #26231f;
-  --color-ink: #ece6d6;
-  --color-ink-soft: #bfb8a8;
-  --color-muted: #9a9384;
-  --color-rule: #3b3832;
-  --color-accent: #e8656c;
-  --color-accent-dark: #f08389;
-  --color-accent-invert: #a51f28;
+:root {
   color-scheme: dark;
+  /* strength of the lime haze behind the page */
+  --glow-strength: 11%;
+  /* how strongly a project's tint colours its screenshot plate (kept low on black so it doesn't go muddy) */
+  --tint-strength: 6%;
+}
+
+/* "Day Edition": white paper, black ink; lime stays on fills, a deeper lime carries text */
+[data-theme='light'] {
+  --color-paper: #f6f6f3;
+  --color-paper-light: #ffffff;
+  --color-paper-dark: #eaeae6;
+  --color-ink: #080808;
+  --color-ink-soft: #3a3a3a;
+  --color-muted: #6b6b6b;
+  --color-rule: #d9d9d4;
+  --color-accent: #4d7c0f;
+  --color-accent-dark: #3f6212;
+  --color-panel: #080808;
+  --color-danger: #c62828;
+  --glow-strength: 16%;
+  --tint-strength: 11%;
+  color-scheme: light;
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: color-mix(in oklab, var(--color-neon) 55%, var(--color-paper)) var(--color-paper);
   }
 
   body {
     min-height: 100vh;
     background-color: var(--color-paper);
-    /* subtle newsprint grain */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* faint grain so the black isn't flat */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 1 0 0 0 0 0.6 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color: var(--color-ink);
     font-family: var(--font-serif);
-  }
-
-  [data-theme='dark'] body {
     /* light-on-dark text reads heavier; trim the default weight a touch */
     font-weight: 370;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  [data-theme='light'] body {
+    font-weight: 400;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0 0.1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* slow-drifting lime haze behind everything (painted under the page, above the body colour) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -15vmax;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle 38vmax at 12% 8%, color-mix(in oklab, var(--color-neon) var(--glow-strength), transparent), transparent 70%),
+      radial-gradient(circle 34vmax at 92% 88%, color-mix(in oklab, var(--color-neon) calc(var(--glow-strength) * 0.8), transparent), transparent 70%),
+      radial-gradient(circle 22vmax at 70% 30%, color-mix(in oklab, var(--color-neon) calc(var(--glow-strength) * 0.35), transparent), transparent 70%);
+    animation: haze-drift 26s ease-in-out infinite alternate;
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-paper-light);
+    background: var(--color-neon);
+    color: var(--color-night);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+}
+
+@keyframes haze-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vmax, 3vmax, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-3vmax, 5vmax, 0) scale(0.97);
   }
 }
 
@@ -82,18 +137,62 @@
   animation-delay: calc(var(--d, 0) * 90ms);
 }
 
-/* hero art (Home): printed red sun behind the cut-out portrait */
-.hero-sun {
-  background: #c4363c;
+/* hero art (Home): a glowing lime orb behind the framed portrait, gently breathing */
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    box-shadow:
+      0 0 40px 4px color-mix(in oklab, var(--color-neon) 35%, transparent),
+      0 0 120px 20px color-mix(in oklab, var(--color-neon) 14%, transparent);
+  }
+  50% {
+    transform: translate3d(-6px, 8px, 0) scale(1.035);
+    box-shadow:
+      0 0 60px 10px color-mix(in oklab, var(--color-neon) 50%, transparent),
+      0 0 160px 34px color-mix(in oklab, var(--color-neon) 20%, transparent);
+  }
 }
 
-[data-theme='dark'] .hero-sun {
-  background: #b3323a;
+.hero-sun {
+  background: radial-gradient(circle at 32% 30%, #e6ff99 0%, var(--color-neon) 45%, #8fcc00 100%);
+  animation: orb-breathe 7s ease-in-out infinite;
 }
 
 /* on dark paper, tone the photo down a touch so it doesn't glare */
-[data-theme='dark'] .hero-portrait {
+html:not([data-theme='light']) .hero-portrait {
   filter: brightness(0.94);
+}
+
+/* lime sheen that sweeps across a highlighted phrase */
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.shine-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent) 0%,
+    var(--color-accent) 38%,
+    var(--color-ink) 50%,
+    var(--color-accent) 62%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 5s ease-in-out 1s infinite;
+}
+
+/* handwritten notes glow faintly, like a neon sign */
+html:not([data-theme='light']) .neon-text {
+  text-shadow: 0 0 14px color-mix(in oklab, var(--color-neon) 45%, transparent);
 }
 
 /* newspaper ticker (Home) — the track holds the list twice, so -50% loops seamlessly */
@@ -112,10 +211,75 @@
   animation-play-state: paused;
 }
 
-/* hackathon dial (Home): the accent ring sweeps a full 24 hours once the card is revealed */
+/* the ✦ separators twinkle out of step with each other */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(45deg);
+  }
+}
+
+/* the ✦ sits in a flex row, so it is already a box that can be transformed */
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+li:nth-child(3n + 2) > .twinkle {
+  animation-delay: 0.8s;
+}
+
+li:nth-child(3n) > .twinkle {
+  animation-delay: 1.6s;
+}
+
+/* a soft heartbeat for the footer heart */
+@keyframes heartbeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.25);
+  }
+  28% {
+    transform: scale(1.1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+/* "reverse" panels: a lime edge that slowly brightens and fades */
+@keyframes panel-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-neon) 22%, transparent),
+      0 30px 80px -40px color-mix(in oklab, var(--color-neon) 30%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-neon) 45%, transparent),
+      0 30px 90px -36px color-mix(in oklab, var(--color-neon) 48%, transparent);
+  }
+}
+
+.panel-glow {
+  animation: panel-glow 6s ease-in-out infinite;
+}
+
+/* hackathon dial (Home): the lime ring sweeps a full 24 hours once the card is revealed */
 .hour-dial-arc {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--color-neon) 70%, transparent));
   transition: stroke-dashoffset 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.3s;
 }
 
@@ -149,10 +313,26 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .reveal-scroll[data-visible],
-  .ticker-track {
+  .ticker-track,
+  body::before,
+  .hero-sun,
+  .shine-text,
+  .twinkle,
+  .heartbeat,
+  .panel-glow {
     animation: none;
   }
   .reveal-scroll {
     opacity: 1;
+  }
+  .shine-text {
+    background-image: none;
+    color: var(--color-accent);
+  }
+  .hero-sun {
+    box-shadow: 0 0 50px 6px color-mix(in oklab, var(--color-neon) 35%, transparent);
+  }
+  .panel-glow {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-neon) 30%, transparent);
   }
 }

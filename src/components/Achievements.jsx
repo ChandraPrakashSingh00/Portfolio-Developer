@@ -3,7 +3,7 @@ import { FiArrowRight, FiArrowUpRight, FiAward, FiCheck } from 'react-icons/fi';
 import { SectionLabel, externalProps, hasUrl } from './ui';
 import { achievements, certificates } from '../data/portfolio';
 
-/** A 24-hour dial: one tick per hour, with an accent ring that sweeps round when it scrolls into view. */
+/** A 24-hour dial: one tick per hour, with a lime ring that sweeps round when it scrolls into view. */
 function HourDial({ hours }) {
   const C = 100;
   const ticks = Array.from({ length: 24 }, (_, i) => {
@@ -63,7 +63,7 @@ function HourDial({ hours }) {
           cx={C}
           cy={C}
           r="94"
-          stroke="var(--color-accent-invert)"
+          stroke="var(--color-neon)"
           strokeWidth="3"
           strokeLinecap="round"
           pathLength="100"
@@ -84,11 +84,11 @@ function FeaturedAchievement({ item }) {
   const meta = [item.kind, item.date].filter(Boolean).join(' · ');
 
   return (
-    <article className="reveal-scroll border border-ink bg-ink text-paper">
+    <article className="reveal-scroll panel-glow border border-neon/20 bg-panel text-white">
       {/* special-report strap */}
-      <div className="flex items-center justify-between gap-4 border-b border-paper/15 px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] md:px-8">
+      <div className="flex items-center justify-between gap-4 border-b border-white/15 px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] md:px-8">
         <span className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-invert" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neon" />
           Special report
         </span>
         <span className="opacity-60">{item.hours}-hour {item.kind.toLowerCase()}</span>
@@ -98,11 +98,11 @@ function FeaturedAchievement({ item }) {
         <HourDial hours={item.hours} />
 
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-invert">{meta}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neon">{meta}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
             <h3 className="font-display text-[clamp(2.4rem,5vw,3.75rem)] leading-none">{item.title}</h3>
             {item.result && (
-              <span className="inline-flex items-center gap-1.5 bg-accent px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-paper-light">
+              <span className="inline-flex items-center gap-1.5 bg-neon px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-night">
                 <FiAward aria-hidden="true" /> {item.result}
               </span>
             )}
@@ -118,10 +118,10 @@ function FeaturedAchievement({ item }) {
           )}
 
           {item.highlights?.length > 0 && (
-            <ul className="mt-6 grid gap-x-8 gap-y-3 border-t border-paper/15 pt-6 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-8 gap-y-3 border-t border-white/15 pt-6 sm:grid-cols-2">
               {item.highlights.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-[14px]">
-                  <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-accent-invert" />
+                  <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-neon" />
                   {point}
                 </li>
               ))}
@@ -131,7 +131,7 @@ function FeaturedAchievement({ item }) {
           {hasUrl(item.link) && (
             <a
               href={item.link}
-              className="group mt-7 inline-flex items-center gap-2 border border-paper/40 px-5 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent hover:bg-accent hover:text-paper-light"
+              className="group mt-7 inline-flex items-center gap-2 border border-white/40 px-5 py-2.5 text-[13px] font-semibold transition hover:border-neon hover:bg-neon hover:text-night hover:shadow-neon"
               {...externalProps(item.link)}
             >
               View certificate
@@ -176,7 +176,7 @@ export default function Achievements() {
       {others.length > 0 && (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((item) => (
-            <li key={item.title} className="reveal-scroll border border-rule bg-paper-light p-5">
+            <li key={item.title} className="reveal-scroll border border-rule bg-paper-light p-5 transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-accent">
                 {[item.kind, item.result, item.date].filter(Boolean).join(' · ')}
               </p>

@@ -23,7 +23,7 @@ export default function ProjectRow({ project, index = 0, className = '', style }
         <ProjectPlate
           project={project}
           size="lg"
-          className="border border-rule transition-shadow duration-300 group-hover:shadow-[0_28px_56px_-34px_rgba(0,0,0,0.55)]"
+          className="border border-rule transition-shadow duration-300 group-hover:shadow-lift"
         />
       </Link>
 
@@ -31,7 +31,7 @@ export default function ProjectRow({ project, index = 0, className = '', style }
         <div className="flex items-center gap-4">
           <span
             aria-hidden="true"
-            className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-ink)] opacity-60"
+            className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-accent)] opacity-80"
           >
             {projectNumber(index)}
           </span>

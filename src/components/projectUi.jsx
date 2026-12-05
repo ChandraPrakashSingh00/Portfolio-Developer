@@ -17,8 +17,8 @@ const platePadding = {
 export function ProjectPlate({ project, size = 'md', className = '' }) {
   return (
     <div
-      style={{ '--tint': project.tint ?? '#77736a' }}
-      className={`relative overflow-hidden bg-[color-mix(in_oklab,var(--tint)_11%,var(--color-paper-dark))] ${platePadding[size]} ${className}`}
+      style={{ '--tint': project.tint ?? '#b8ff00' }}
+      className={`relative overflow-hidden bg-[color-mix(in_oklab,var(--tint)_var(--tint-strength),var(--color-paper-dark))] ${platePadding[size]} ${className}`}
     >
       <div
         aria-hidden="true"
@@ -41,7 +41,7 @@ export function IconLink({ href, label, children }) {
       href={href}
       aria-label={label}
       title={label}
-      className="relative z-10 grid h-9 w-9 place-items-center border border-rule bg-paper-light text-[15px] text-ink transition-colors hover:border-ink hover:text-accent"
+      className="relative z-10 grid h-9 w-9 place-items-center border border-rule bg-paper-light text-[15px] text-ink transition hover:border-accent hover:text-accent hover:shadow-neon"
       {...externalProps(href)}
     >
       {children}

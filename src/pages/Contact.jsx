@@ -89,7 +89,7 @@ function Field({ id, label, error, children, className = '' }) {
       </label>
       <div className="mt-2">{children}</div>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-[12px] text-accent">
+        <p id={`${id}-error`} className="mt-1.5 text-[12px] text-danger">
           {error}
         </p>
       )}
@@ -98,12 +98,12 @@ function Field({ id, label, error, children, className = '' }) {
 }
 
 const inputClass =
-  'w-full border bg-paper px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/80 transition-colors focus:border-ink focus:bg-paper-light focus:outline-none disabled:opacity-60';
+  'w-full border bg-paper px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/80 transition-[color,background-color,border-color,box-shadow] focus:border-accent focus:bg-paper-light focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-neon)_18%,transparent)] focus:outline-none disabled:opacity-60';
 
 function DirectLine({ icon: Icon, label, value, href, action, children }) {
   return (
     <li className="group flex items-center gap-4 border-b border-rule py-4 last:border-b-0">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-rule bg-paper text-[16px] text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-paper-light">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-rule bg-paper text-[16px] text-accent transition group-hover:border-neon group-hover:bg-neon group-hover:text-night group-hover:shadow-neon">
         <Icon aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
@@ -211,7 +211,7 @@ export default function Contact() {
     'aria-required': true,
     'aria-invalid': Boolean(errors[name]),
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
-    className: `${inputClass} ${errors[name] ? 'border-accent' : 'border-rule'}`,
+    className: `${inputClass} ${errors[name] ? 'border-danger' : 'border-rule'}`,
   });
 
   return (
@@ -280,7 +280,7 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="reveal relative border border-ink/80 bg-paper-light shadow-[10px_10px_0_0_color-mix(in_oklab,var(--color-ink)_8%,transparent)]"
+            className="reveal relative border border-ink/80 bg-paper-light shadow-[10px_10px_0_0_color-mix(in_oklab,var(--color-neon)_20%,transparent)]"
             style={{ '--d': 4 }}
             aria-labelledby="write-to-me"
             aria-busy={sending}
@@ -304,7 +304,7 @@ export default function Contact() {
                   {topics.map((topic) => (
                     <label
                       key={topic}
-                      className="cursor-pointer border border-rule bg-paper px-3.5 py-2 text-[13px] text-ink-soft transition-colors select-none hover:border-ink hover:text-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+                      className="cursor-pointer border border-rule bg-paper px-3.5 py-2 text-[13px] text-ink-soft transition-colors select-none hover:border-ink hover:text-ink has-checked:border-neon has-checked:bg-neon has-checked:text-night has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
                     >
                       <input
                         type="radio"
@@ -367,13 +367,13 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="group inline-flex shrink-0 items-center justify-center gap-2.5 bg-accent px-6 py-3 text-[13px] font-semibold tracking-wide text-paper-light transition-colors hover:bg-accent-dark disabled:cursor-wait disabled:opacity-75"
+                  className="group inline-flex shrink-0 items-center justify-center gap-2.5 bg-neon px-6 py-3 text-[13px] font-semibold tracking-wide text-night transition-[background-color,box-shadow] hover:bg-neon-soft hover:shadow-neon disabled:cursor-wait disabled:opacity-75"
                 >
                   {sending ? (
                     <>
                       <span
                         aria-hidden="true"
-                        className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-paper-light/40 border-t-paper-light"
+                        className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-night/40 border-t-night"
                       />
                       Sending…
                     </>
@@ -390,7 +390,7 @@ export default function Contact() {
                 role="status"
                 aria-live="polite"
                 className={`${statusMessages[status] ? '' : 'sr-only'} ${
-                  status === 'error' ? 'border-accent text-accent' : 'border-rule text-ink-soft'
+                  status === 'error' ? 'border-danger text-danger' : 'border-rule text-ink-soft'
                 } border-l-2 bg-paper py-3 pr-3 pl-4 text-[13.5px]`}
               >
                 {statusMessages[status] ?? ''}

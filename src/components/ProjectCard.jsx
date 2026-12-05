@@ -5,7 +5,7 @@ import { hasUrl } from './ui';
 import { IconLink, ProjectPlate, projectNumber } from './projectUi';
 
 const cardBase =
-  'group relative border border-rule bg-paper-light transition duration-300 hover:border-ink/40 hover:shadow-[0_24px_48px_-30px_rgba(0,0,0,0.5)] has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-offset-4 has-[.card-link:focus-visible]:outline-accent motion-reduce:transition-none';
+  'group relative border border-rule bg-paper-light transition duration-300 hover:border-accent/50 hover:shadow-lift has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-offset-4 has-[.card-link:focus-visible]:outline-accent motion-reduce:transition-none';
 
 // The title link stretches over the whole card, so clicking anywhere opens the case study.
 const stretchedLink = 'card-link after:absolute after:inset-0 focus-visible:outline-none';

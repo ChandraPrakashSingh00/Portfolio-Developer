@@ -62,7 +62,7 @@ function ZoomHint({ className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute grid h-9 w-9 place-items-center bg-ink text-[15px] text-paper-light opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${className}`}
+      className={`absolute grid h-9 w-9 place-items-center bg-neon text-[15px] text-night opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${className}`}
     >
       <FiMaximize2 />
     </span>
@@ -92,7 +92,7 @@ function LeadCertificate({ cert, onOpen }) {
           aria-hidden="true"
           className="group relative block w-full max-w-60 self-start pr-3 pb-3 sm:max-w-none"
         >
-          <span className="absolute top-3 right-0 bottom-0 left-3 bg-accent" />
+          <span className="absolute top-3 right-0 bottom-0 left-3 bg-neon shadow-[0_0_36px_-10px_var(--color-neon)]" />
           <span className="relative block border border-ink/80 bg-paper p-1.5">
             <Thumb cert={cert} width={560} height={790} className="aspect-5/7 object-top" />
           </span>
@@ -143,7 +143,7 @@ function LeadCertificate({ cert, onOpen }) {
 function CertificateCard({ cert, onOpen }) {
   return (
     <article className="group relative flex flex-col outline-offset-4 outline-accent has-[button:focus-visible]:outline-2">
-      <div className="relative border border-rule bg-paper-light p-2 transition duration-300 group-hover:border-ink/40 group-hover:shadow-[0_22px_40px_-28px_rgba(0,0,0,0.55)]">
+      <div className="relative border border-rule bg-paper-light p-2 transition duration-300 group-hover:border-accent/50 group-hover:shadow-lift">
         <div className="overflow-hidden">
           <Thumb
             cert={cert}
@@ -151,7 +151,7 @@ function CertificateCard({ cert, onOpen }) {
           />
         </div>
         {cert.result && (
-          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-accent px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-paper-light">
+          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-neon px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-night">
             <FiAward aria-hidden="true" /> {cert.result}
           </span>
         )}
@@ -187,7 +187,7 @@ function CertificateGroup({ group, index, onOpen }) {
       <div className="flex items-center gap-4">
         <span
           aria-hidden="true"
-          className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-ink)] opacity-60"
+          className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-accent)] opacity-80"
         >
           {String(index + 1).padStart(2, '0')}
         </span>
@@ -257,7 +257,7 @@ function Viewer({ index, onChange, onClose }) {
   };
 
   const control =
-    'grid h-11 w-11 shrink-0 place-items-center border border-white/25 bg-black/40 text-[20px] text-[#ece6d6] transition-colors hover:border-white hover:bg-black/70 focus-visible:outline-white';
+    'grid h-11 w-11 shrink-0 place-items-center border border-white/25 bg-black/40 text-[20px] text-white transition-colors hover:border-neon hover:bg-black/70 hover:text-neon focus-visible:outline-white';
 
   return (
     <dialog
@@ -265,12 +265,12 @@ function Viewer({ index, onChange, onClose }) {
       onClose={onClose}
       onKeyDown={onKeyDown}
       aria-labelledby="viewer-title"
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-[#ece6d6] backdrop:bg-[#0f0e0c]/92 backdrop:backdrop-blur-sm"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-white backdrop:bg-[#080808]/92 backdrop:backdrop-blur-sm"
     >
       {cert && (
         <div className="flex h-full flex-col" onClick={closeOnBackdrop}>
           <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6" onClick={closeOnBackdrop}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ece6d6]/70">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
               {index + 1} / {ordered.length}
             </p>
             <button type="button" onClick={close} aria-label="Close" className={control}>
@@ -310,7 +310,7 @@ function Viewer({ index, onChange, onClose }) {
             <h2 id="viewer-title" className="font-display text-[1.45rem] leading-tight md:text-[1.7rem]">
               {cert.title}
             </h2>
-            <p className="mt-1 text-[13px] text-[#ece6d6]/70">{metaLine(cert)}</p>
+            <p className="mt-1 text-[13px] text-white/70">{metaLine(cert)}</p>
           </div>
         </div>
       )}

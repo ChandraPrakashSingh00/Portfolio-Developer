@@ -72,7 +72,7 @@ export default function ProjectDetail() {
             <ul className="reveal mt-7 space-y-3" style={{ '--d': 3 }}>
               {project.features.map((feature) => (
                 <li key={feature} className="flex items-center gap-3 text-[14px]">
-                  <FaCircleCheck className="shrink-0 text-[15px] text-ink" aria-hidden="true" />
+                  <FaCircleCheck className="shrink-0 text-[15px] text-accent" aria-hidden="true" />
                   {feature}
                 </li>
               ))}

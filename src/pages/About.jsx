@@ -19,8 +19,8 @@ function Portrait() {
   return (
     <figure className="reveal relative mx-auto w-full max-w-md lg:mx-0" style={{ '--d': 2 }}>
       <div className="relative pr-4 pb-4">
-        {/* offset accent block, like a print laid over a red card */}
-        <div aria-hidden="true" className="absolute top-4 right-0 bottom-0 left-4 bg-accent" />
+        {/* offset lime block, like a print laid over a neon card */}
+        <div aria-hidden="true" className="absolute top-4 right-0 bottom-0 left-4 bg-neon shadow-[0_0_44px_-10px_var(--color-neon)]" />
         <div className="relative border border-ink/80 bg-paper-light p-2 sm:p-2.5">
           <img
             src={aboutPhoto}

@@ -2,7 +2,7 @@ import { HandNote } from './ui';
 import heroPortrait from '../assets/hero-portrait.webp';
 
 /**
- * Hero photo set like a newspaper print: a framed photograph with the red sun
+ * Hero photo set like a newspaper print: a framed photograph with the lime orb
  * peeking out behind it and a handwritten note as its caption.
  */
 export default function HeroPortrait({ name, subtitle, className = '', style }) {
@@ -11,7 +11,7 @@ export default function HeroPortrait({ name, subtitle, className = '', style }) 
       <div className="relative pr-[9%] pt-[7%]">
         <div aria-hidden="true" className="hero-sun absolute top-0 right-0 aspect-square w-[46%] rounded-full" />
 
-        <div className="relative border border-ink/80 bg-paper-light p-2 shadow-[12px_12px_0_0_color-mix(in_oklab,var(--color-ink)_10%,transparent)] sm:p-2.5">
+        <div className="relative border border-ink/80 bg-paper-light p-2 shadow-[12px_12px_0_0_color-mix(in_oklab,var(--color-neon)_22%,transparent)] sm:p-2.5">
           <img
             src={heroPortrait}
             alt={`Portrait of ${name}`}

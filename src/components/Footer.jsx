@@ -53,7 +53,7 @@ export default function Footer() {
             <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <p className="flex items-center gap-1.5">
-                Made with <FaHeart className="text-accent" aria-label="love" /> using React • Tailwind CSS.
+                Made with <FaHeart className="heartbeat text-accent" aria-label="love" /> using React • Tailwind CSS.
               </p>
               <button
                 type="button"

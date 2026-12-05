@@ -14,7 +14,7 @@ function SkillTile({ skill }) {
   return (
     <li
       style={{ '--brand': skill.color ?? 'var(--color-ink)' }}
-      className="group relative flex flex-col items-start gap-3 overflow-hidden border border-rule bg-paper-light/70 p-3.5 transition duration-300 hover:-translate-y-0.5 hover:border-ink/35 hover:bg-paper-light hover:shadow-[0_18px_34px_-26px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-row sm:items-center sm:gap-3.5 sm:p-4"
+      className="group relative flex flex-col items-start gap-3 overflow-hidden border border-rule bg-paper-light/70 p-3.5 transition duration-300 hover:-translate-y-0.5 hover:border-ink/35 hover:bg-paper-light hover:shadow-[0_18px_40px_-24px_var(--brand)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-row sm:items-center sm:gap-3.5 sm:p-4"
     >
       {/* brand-coloured rule that draws across the top on hover */}
       <span
@@ -48,7 +48,7 @@ function SkillGroup({ group, index }) {
         <div className="flex items-center gap-4">
           <span
             aria-hidden="true"
-            className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-ink)] opacity-60"
+            className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-accent)] opacity-80"
           >
             {groupNumber(index)}
           </span>
@@ -114,15 +114,15 @@ export default function Skills() {
         </div>
 
         {/* closing band, printed in reverse like the Home ticker */}
-        <div className="reveal-scroll mt-10 border-y border-ink bg-ink px-5 py-6 text-paper md:mt-12 md:py-7">
+        <div className="reveal-scroll mt-10 panel-glow border-y border-neon/25 bg-panel px-5 py-6 text-white md:mt-12 md:py-7">
           {/* one line from sm up; stacked on phones so no separator is left hanging at a line end */}
           <p className="flex flex-col items-center justify-center gap-x-5 gap-y-1 text-center font-display text-[clamp(1.2rem,2.4vw,1.6rem)] leading-tight sm:flex-row">
             <span>Continuous Learning</span>
-            <span aria-hidden="true" className="text-[11px] text-accent-invert max-sm:hidden">
+            <span aria-hidden="true" className="twinkle text-[11px] text-neon max-sm:hidden">
               ✦
             </span>
             <span>Better Solutions</span>
-            <span aria-hidden="true" className="text-[11px] text-accent-invert max-sm:hidden">
+            <span aria-hidden="true" className="twinkle text-[11px] text-neon max-sm:hidden">
               ✦
             </span>
             <span>Growth</span>

@@ -21,7 +21,7 @@ function TickerRow({ hidden = false }) {
             />
             <span className="font-display text-[17px] leading-none md:text-[19px]">{name}</span>
           </span>
-          <span aria-hidden="true" className="text-[10px] text-accent">
+          <span aria-hidden="true" className="twinkle text-[10px] text-neon">
             ✦
           </span>
         </li>
@@ -35,10 +35,10 @@ export default function Ticker() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section aria-label="Technologies I work with" className="border-y border-ink bg-ink text-paper">
+    <section aria-label="Technologies I work with" className="border-y border-neon/25 bg-panel text-white">
       <div className="flex items-stretch">
-        <p className="relative z-10 flex shrink-0 items-center gap-2 bg-accent px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-paper-light shadow-[8px_0_16px_-6px_rgba(0,0,0,0.45)] md:px-6 md:text-[11px]">
-          <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-paper-light" />
+        <p className="relative z-10 flex shrink-0 items-center gap-2 bg-neon px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-night shadow-[8px_0_22px_-6px_color-mix(in_oklab,var(--color-neon)_45%,transparent)] md:px-6 md:text-[11px]">
+          <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-night" />
           Tech Stack
         </p>
         {/* soft fade at both ends so items glide in and out; with reduced motion it's a scrollable list */}
@@ -53,7 +53,7 @@ export default function Ticker() {
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Resume the tech stack ticker' : 'Pause the tech stack ticker'}
           title={paused ? 'Resume' : 'Pause'}
-          className="grid w-11 shrink-0 place-items-center border-l border-paper/15 text-[15px] text-paper/75 transition-colors hover:text-accent motion-reduce:hidden md:w-12"
+          className="grid w-11 shrink-0 place-items-center border-l border-white/15 text-[15px] text-white/75 transition-colors hover:text-neon motion-reduce:hidden md:w-12"
         >
           {paused ? <FiPlay aria-hidden="true" /> : <FiPause aria-hidden="true" />}
         </button>

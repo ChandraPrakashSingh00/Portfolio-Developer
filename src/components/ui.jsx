@@ -11,18 +11,18 @@ export function SectionLabel({ children, className = '', style }) {
       className={`flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-accent ${className}`}
       style={style}
     >
-      <span aria-hidden="true" className="h-0.5 w-5 bg-accent" />
+      <span aria-hidden="true" className="h-0.5 w-5 bg-accent shadow-[0_0_8px_var(--color-accent)]" />
       {children}
     </p>
   );
 }
 
 const buttonBase =
-  'group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 text-[13px] font-semibold tracking-wide transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-70';
+  'group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 text-[13px] font-semibold tracking-wide transition-[background-color,border-color,color,box-shadow] duration-200 disabled:cursor-not-allowed disabled:opacity-70';
 
 const buttonVariants = {
-  solid: 'bg-accent text-paper-light hover:bg-accent-dark',
-  outline: 'border border-ink text-ink hover:bg-ink hover:text-paper-light',
+  solid: 'bg-neon text-night hover:bg-neon-soft hover:shadow-neon',
+  outline: 'border border-ink/70 text-ink hover:border-accent hover:text-accent hover:shadow-neon',
 };
 
 /** Renders a router Link (`to`), an anchor (`href`) or a button. */
@@ -94,7 +94,7 @@ export function HandNote({ className = '', style, children }) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none font-hand leading-[1.05] text-ink-soft ${className}`}
+      className={`pointer-events-none select-none font-hand leading-[1.05] text-accent neon-text ${className}`}
       style={style}
     >
       {children}

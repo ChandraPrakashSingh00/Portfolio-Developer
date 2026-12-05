@@ -14,7 +14,7 @@ export default function ProjectPreview({ project, className = '' }) {
     // no screenshot yet: a quiet, branded placeholder
     return (
       <div
-        className={`grid aspect-16/10 w-full place-items-center bg-[#111827] font-display text-2xl text-white/80 ${className}`}
+        className={`grid aspect-16/10 w-full place-items-center bg-[#141414] font-display text-2xl text-white/80 ${className}`}
       >
         {project.title}
       </div>
