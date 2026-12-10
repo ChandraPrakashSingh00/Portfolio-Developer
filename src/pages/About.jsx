@@ -1,4 +1,4 @@
-import { FiArrowRight, FiBriefcase, FiDownload, FiGlobe, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiArrowRight, FiBriefcase, FiGlobe, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { LuGraduationCap } from 'react-icons/lu';
 import { Button, Container, PageHeading, SectionLabel, usePageTitle } from '../components/ui';
 import { experience, profile } from '../data/portfolio';
@@ -81,9 +81,6 @@ export default function About() {
               <div className="flex flex-wrap gap-3">
                 <Button to="/contact">
                   Let&apos;s Talk <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                </Button>
-                <Button href={profile.resume} variant="outline" download={profile.resumeFileName}>
-                  Resume <FiDownload className="transition-transform group-hover:translate-y-0.5" />
                 </Button>
               </div>
             </div>

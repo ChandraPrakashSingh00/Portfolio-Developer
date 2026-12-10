@@ -37,9 +37,6 @@ export const profile = {
   education: 'B.C.A (Computer Application)',
   languages: 'Hindi, English',
   established: 2025,
-  // Replace public/resume.pdf with your own resume to update the download.
-  resume: '/resume.pdf',
-  resumeFileName: 'Chandra-Prakash-Singh-Resume.pdf',
   // About page story, one string per paragraph
   bio: [
     'Hello! I’m Chandra Prakash Singh, a software developer from Greater Noida with a B.C.A in Computer Applications and a strong foundation in web development. I enjoy building scalable, user-friendly applications and I’m always learning new technologies.',

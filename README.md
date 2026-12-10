@@ -27,7 +27,6 @@ Almost everything lives in [`src/data/portfolio.js`](src/data/portfolio.js):
 - **Links:** fill `liveUrl` / `githubUrl` on a project, or `href` on a social link. Empty links are hidden automatically, so nothing on the site points nowhere.
 - **Project screenshots:** put a 16:10 image (e.g. 1440×900) in `src/assets/projects/` and set its file name as the project's `image`; no import needed.
 - **Photos:** replace `src/assets/hero-portrait.webp` (1023×1364) and `src/assets/about-photo.webp` (800×1000). Keep similar proportions, and update the `width`/`height` attributes in `Home.jsx` / `About.jsx` if they change.
-- **Resume:** replace `public/resume.pdf`.
 - **Colours:** light theme tokens live in the `@theme` block of `src/index.css`, and the dark "Night Edition" overrides sit under `[data-theme='dark']`. Visitors switch themes from the navbar, and their choice is remembered.
 - **Share image:** `public/og-image.jpg` (1200×630) is the preview shown when the site is shared.
 
@@ -59,5 +58,5 @@ src/
   assets/       photos
   routes.jsx    route table
   theme.js      light/dark theme store
-public/         favicon, resume, share image, deploy rewrites
+public/         favicon, share image, deploy rewrites
 ```
