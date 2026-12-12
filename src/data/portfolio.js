@@ -59,19 +59,17 @@ export const navLinks = [
 export const stats = [
   { value: '3+', label: 'Years Learning' },
   { value: '10+', label: 'Projects Completed' },
-  { value: '5+', label: 'Happy Clients' },
+  { value: '8+', label: 'Happy Clients' },
   { value: '100%', label: 'Passion' },
 ];
 
 // `image` is a file in src/assets/projects/ (16:10 screenshot, e.g. 1440×900).
 // Fill `liveUrl` / `githubUrl` to show those buttons; leave them empty to hide them.
-// `tint` colours the backdrop behind the project preview on its card.
 export const projects = [
   {
     slug: 'hsrif',
     title: 'HSRIF',
     category: 'Climate & Health Web App',
-    tint: '#ea580c',
     summary:
       'A UTCI-based heat stress risk forecast for Delhi, with hourly heat maps at 333 m resolution and a personal risk index.',
     description:
@@ -94,7 +92,6 @@ export const projects = [
     slug: 'bluemart',
     title: 'BlueMart',
     category: 'E-Commerce Platform',
-    tint: '#2563eb',
     summary:
       'A multi-category online store for fashion, footwear, electronics, beauty and home, with Razorpay checkout and an admin dashboard.',
     description:
@@ -116,7 +113,6 @@ export const projects = [
     slug: 'shelf-ui',
     title: 'Shelf UI',
     category: 'Open-Source React Library',
-    tint: '#7c3aed',
     summary:
       'An accessible, open-source React component library: 50 components, light and dark themes and design tokens.',
     description:
@@ -138,7 +134,6 @@ export const projects = [
     slug: 'menuo',
     title: 'Menuo',
     category: 'Restaurant SaaS',
-    tint: '#047857',
     summary:
       'A SaaS for restaurants to build digital menus, print branded QR codes and update prices in real time. Guests need no app.',
     description:
@@ -160,7 +155,6 @@ export const projects = [
   //   slug: 'alfacure-lifescience',
   //   title: 'Alfacure Lifescience',
   //   category: 'Pharma Company Website',
-  //   tint: '#0d0344',
   //   summary:
   //     'Website for an Ahmedabad-based exporter of Large Volume Parenteral (LVP) formulations, with a product catalogue, gallery and blog.',
   //   description:

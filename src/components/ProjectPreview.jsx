@@ -14,7 +14,7 @@ export default function ProjectPreview({ project, className = '' }) {
     // no screenshot yet: a quiet, branded placeholder
     return (
       <div
-        className={`grid aspect-16/10 w-full place-items-center bg-[#141414] font-display text-2xl text-white/80 ${className}`}
+        className={`grid aspect-16/10 w-full place-items-center bg-paper-light font-display text-2xl font-bold text-ink-soft ${className}`}
       >
         {project.title}
       </div>
@@ -29,7 +29,7 @@ export default function ProjectPreview({ project, className = '' }) {
       height="900"
       loading="lazy"
       decoding="async"
-      className={`block aspect-16/10 w-full object-cover object-top ${className}`}
+      className={`block aspect-16/10 w-full object-cover object-left-top ${className}`}
     />
   );
 }

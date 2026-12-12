@@ -1,17 +1,15 @@
-import { HandNote } from './ui';
 import heroPortrait from '../assets/hero-portrait.webp';
 
 /**
- * Hero photo set like a newspaper print: a framed photograph with the lime orb
- * peeking out behind it and a handwritten note as its caption.
+ * The portrait seen through a wide slash, followed by a solid and an outlined one: the "///"
+ * of the brand. Each slab leans 12°; the photo inside leans back by the same angle to stay upright.
  */
-export default function HeroPortrait({ name, subtitle, className = '', style }) {
+export default function HeroPortrait({ name, className = '' }) {
+  const slab = 'h-full -skew-x-12 rounded-[clamp(20px,2.4vw,34px)]';
   return (
-    <figure className={`relative w-full ${className}`} style={style}>
-      <div className="relative pr-[9%] pt-[7%]">
-        <div aria-hidden="true" className="hero-sun absolute top-0 right-0 aspect-square w-[46%] rounded-full" />
-
-        <div className="relative border border-ink/80 bg-paper-light p-2 shadow-[12px_12px_0_0_color-mix(in_oklab,var(--color-neon)_22%,transparent)] sm:p-2.5">
+    <div className={`flex aspect-square w-full justify-center gap-[3.5%] px-[10.6%] ${className}`}>
+      <div className="slash-in h-full w-[76%]" style={{ '--from': '70px', '--d': 1 }}>
+        <div className={`${slab} relative overflow-hidden bg-paper-light`}>
           <img
             src={heroPortrait}
             alt={`Portrait of ${name}`}
@@ -19,26 +17,16 @@ export default function HeroPortrait({ name, subtitle, className = '', style }) 
             height="1364"
             fetchPriority="high"
             decoding="async"
-            className="hero-portrait block aspect-3/4 w-full object-cover"
+            className="absolute top-0 left-1/2 h-full w-[138%] max-w-none -translate-x-1/2 skew-x-12 object-cover object-[50%_12%]"
           />
         </div>
       </div>
-
-      <figcaption className="mt-4 flex items-start justify-between gap-4 pr-[9%]">
-        <span className="pt-1 text-[10px] font-bold uppercase leading-relaxed tracking-[0.16em] text-ink-soft sm:text-[10.5px]">
-          {name}
-          {subtitle && <span className="block font-semibold text-muted">{subtitle}</span>}
-        </span>
-        <HandNote className="shrink-0 -rotate-3 text-right text-[clamp(1.2rem,2.2vw,1.5rem)]">
-          <span className="block">Better Code,</span>
-          <span className="block pr-1">
-            Better Tomorrow
-            <svg viewBox="0 0 90 8" className="-mt-0.5 ml-auto block w-[5.2em]" fill="none" aria-hidden="true">
-              <path d="M2 6 C 25 2, 55 1, 88 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-            </svg>
-          </span>
-        </HandNote>
-      </figcaption>
-    </figure>
+      <div className="slash-in h-full w-[11%]" style={{ '--from': '-90px', '--d': 2 }}>
+        <div className={`${slab} bg-neon shadow-[0_0_60px_-12px_var(--color-neon)]`} />
+      </div>
+      <div className="slash-in h-full w-[6%]" style={{ '--from': '70px', '--d': 3 }}>
+        <div className={`${slab} border-2 border-line`} />
+      </div>
+    </div>
   );
 }

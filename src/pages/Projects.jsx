@@ -1,5 +1,5 @@
-import { Container, HandNote, PageHeading, SectionLabel, usePageTitle } from '../components/ui';
-import ProjectRow from '../components/ProjectRow';
+import { Container, PageHeading, SlashList, usePageTitle } from '../components/ui';
+import ProjectPanel from '../components/ProjectPanel';
 import { projects } from '../data/portfolio';
 
 export default function Projects() {
@@ -10,46 +10,32 @@ export default function Projects() {
 
   return (
     <Container>
-      <section className="py-10 md:py-14">
-        <div className="flex items-start justify-between gap-8">
-          <div className="max-w-xl">
-            <SectionLabel className="reveal">My Work</SectionLabel>
-            <PageHeading className="reveal mt-4" style={{ '--d': 1 }}>
-              Featured Projects
-            </PageHeading>
-            <p className="reveal mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft" style={{ '--d': 2 }}>
-              Here are some of my recent projects. Each project is a step towards building better and more useful
-              digital solutions.
-            </p>
-          </div>
-
-          <HandNote className="reveal mr-4 hidden -rotate-6 text-[26px] sm:block" style={{ '--d': 2 }}>
-            <span className="block">Ideas</span>
-            <span className="block pl-3 text-xl">↘</span>
-            <span className="block pl-5">Code</span>
-            <span className="block pl-8 text-xl">↘</span>
-            <span className="block pl-7">Impact</span>
-          </HandNote>
+      <section className="pt-10 pb-12 md:pt-16">
+        <PageHeading className="reveal">Featured Projects</PageHeading>
+        <div
+          className="reveal mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          style={{ '--d': 1 }}
+        >
+          <p className="max-w-[52ch] text-[17px] leading-relaxed text-ink-soft">
+            Here are some of my recent projects. Each project is a step towards building better and more useful digital
+            solutions.
+          </p>
+          <SlashList items={['Ideas', 'Code', 'Impact']} className="font-display text-[1.35rem] font-bold" />
         </div>
 
-        {/* project index, set like a contents line */}
-        <p className="reveal mt-10 flex items-center gap-4 border-y-[3px] border-double border-ink/85 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink" style={{ '--d': 3 }}>
-          <span>{String(projects.length).padStart(2, '0')} Projects</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-rule" />
-          <span className="hidden text-muted sm:inline">Live sites · Case studies</span>
-        </p>
-
-        <div className="divide-y divide-rule">
+        {/* on roomy screens the panels pin under the navbar and the next one slides over;
+            the one holding keyboard focus comes to the front */}
+        <ol className="mt-10 space-y-6 md:mt-14 lg:space-y-10">
           {projects.map((project, i) => (
-            <ProjectRow
+            <li
               key={project.slug}
-              project={project}
-              index={i}
-              className={`py-12 md:py-16 ${i === 0 ? 'reveal' : 'reveal-scroll'}`}
-              style={i === 0 ? { '--d': 4 } : undefined}
-            />
+              style={{ top: `${92 + i * 14}px` }}
+              className="focus-within:z-10 [@media(min-width:1024px)_and_(min-height:740px)]:sticky"
+            >
+              <ProjectPanel project={project} className={i === 0 ? 'reveal' : ''} />
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
     </Container>
   );

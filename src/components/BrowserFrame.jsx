@@ -1,16 +1,12 @@
-/** Minimal browser window chrome around a project preview. `compact` slims it for thumbnails. */
-export default function BrowserFrame({ children, compact = false, className = '' }) {
-  const bar = compact ? 'h-3 gap-1 px-1.5' : 'h-5 gap-1.5 px-2.5 md:h-6 md:px-3';
-  const dot = compact ? 'h-1 w-1' : 'h-1.5 w-1.5 md:h-2 md:w-2';
+/** Minimal browser window chrome around a project screenshot. */
+export default function BrowserFrame({ children, className = '' }) {
+  const dot = 'h-2.5 w-2.5 rounded-full';
   return (
-    <div
-      className={`overflow-hidden border border-white/10 bg-[#0d0d0d] shadow-[0_22px_45px_-20px_rgba(0,0,0,0.55)] ${className}`}
-    >
-      <div aria-hidden="true" className={`flex items-center bg-[#1a1a1a] ${bar}`}>
-        <span className={`rounded-full bg-[#ff5f57] ${dot}`} />
-        <span className={`rounded-full bg-[#febc2e] ${dot}`} />
-        <span className={`rounded-full bg-[#28c840] ${dot}`} />
-        <span className={`ml-2 w-2/5 rounded-full bg-white/10 ${compact ? 'h-1' : 'h-2 md:h-2.5'}`} />
+    <div className={`overflow-hidden border border-rule bg-paper-light ${className}`}>
+      <div aria-hidden="true" className="flex h-9 items-center gap-2 px-4 md:h-11 md:px-5">
+        <span className={`${dot} bg-neon`} />
+        <span className={`${dot} bg-neon/50`} />
+        <span className={`${dot} bg-neon/25`} />
       </div>
       {children}
     </div>

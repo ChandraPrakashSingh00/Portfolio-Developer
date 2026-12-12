@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiMail, FiMessageCircle } from 'react-icons/fi';
-import { Button, Container, SectionLabel, usePageTitle } from '../components/ui';
-import ProjectCard, { ProjectMini } from '../components/ProjectCard';
+import { FiArrowRight, FiMail } from 'react-icons/fi';
+import { Button, Container, SectionHeading, Slash, usePageTitle } from '../components/ui';
+import ProjectCard from '../components/ProjectCard';
 import Ticker from '../components/Ticker';
 import HeroPortrait from '../components/HeroPortrait';
 import Achievements from '../components/Achievements';
-import { profile, projects, stats } from '../data/portfolio';
+import { experience, profile, projects, stats } from '../data/portfolio';
+
+// Wide and narrow cards trade places from row to row.
+const cardSpans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
+
+const isFreelancing = experience.some((job) => job.current && job.type === 'Freelance');
 
 export default function Home() {
   usePageTitle();
@@ -13,130 +18,130 @@ export default function Home() {
   return (
     <>
       <Container>
-        <section className="grid items-end gap-6 md:grid-cols-[1.12fr_0.88fr] lg:gap-10">
-          <div className="pt-10 md:pt-14 md:pb-14">
-            <SectionLabel className="reveal">Hi, I&apos;m Chandra</SectionLabel>
+        <section className="grid items-center gap-12 pt-8 pb-14 md:pt-12 lg:grid-cols-[1.16fr_1fr] lg:gap-6 lg:pb-20">
+          <div>
+            <p className="reveal text-[17px] text-ink-soft md:text-[19px]">Hi, I&apos;m Chandra</p>
 
             <h1
-              className="reveal mt-4 font-display text-[clamp(2.5rem,4.4vw,3.85rem)] leading-[1.04] tracking-[-0.015em]"
+              className="reveal mt-4 font-display text-[clamp(2.5rem,5.5vw,5.1rem)] leading-none font-bold tracking-[-0.035em]"
               style={{ '--d': 1 }}
             >
-              Software Developer Building <span className="shine-text">Digital Experiences.</span>
+              Software Developer Building <span className="text-accent">Digital Experiences.</span>
             </h1>
 
-            <p className="reveal mt-6 max-w-120 text-[15px] leading-relaxed text-ink-soft md:text-base" style={{ '--d': 2 }}>
+            <p
+              className="reveal mt-7 max-w-[54ch] text-[17px] leading-relaxed text-ink-soft"
+              style={{ '--d': 2 }}
+            >
               I&apos;m {profile.name}, a passionate software developer focused on creating modern, scalable and
               user-friendly web applications. I love solving real-world problems with clean code and creative ideas.
             </p>
 
-            {/* always side by side: equal halves with short labels on phones, tighter halves on tablets */}
-            <div
-              className="reveal mt-8 grid grid-cols-2 gap-3 sm:flex sm:gap-4 md:grid md:gap-3 lg:flex lg:gap-4"
-              style={{ '--d': 3 }}
-            >
-              <Button
-                to="/projects"
-                className="whitespace-nowrap max-sm:gap-2 max-sm:px-3 max-sm:text-[12.5px] md:max-lg:gap-2 md:max-lg:px-3"
-              >
-                <span className="sm:hidden">View Projects</span>
-                <span className="hidden sm:inline">View My Projects</span>
-                <FiArrowRight aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
+            <div className="reveal mt-9 flex flex-wrap gap-3" style={{ '--d': 3 }}>
+              <Button to="/projects" className="shadow-neon">
+                View My Projects
+                <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </Button>
-              <Button
-                to="/contact"
-                variant="outline"
-                className="whitespace-nowrap max-sm:gap-2 max-sm:px-3 max-sm:text-[12.5px] md:max-lg:gap-2 md:max-lg:px-3"
-              >
+              <Button to="/contact" variant="outline">
                 Let&apos;s Talk
-                <FiMessageCircle
-                  aria-hidden="true"
-                  className="shrink-0 transition-transform group-hover:-translate-y-0.5"
-                />
               </Button>
             </div>
 
-            <dl
-              className="reveal mt-12 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 md:mt-14 md:grid-cols-2 lg:grid-cols-4"
-              style={{ '--d': 4 }}
-            >
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse justify-end">
-                  <dt className="mt-1.5 text-xs text-ink-soft">{stat.label}</dt>
-                  <dd className="font-display text-[2.4rem] leading-none text-accent">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
+            {isFreelancing && (
+              <p className="reveal mt-8 flex items-center gap-2.5 text-[15px] text-ink-soft" style={{ '--d': 4 }}>
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-neon shadow-neon" />
+                Available for freelance projects
+              </p>
+            )}
           </div>
 
-          <HeroPortrait
-            name={profile.name}
-            subtitle={profile.location}
-            className="reveal mx-auto mb-8 max-w-105 md:mt-8 md:mr-0 md:mb-10 md:max-w-117.5"
-            style={{ '--d': 2 }}
-          />
+          <HeroPortrait name={profile.name} className="mx-auto max-w-146 lg:mr-0" />
         </section>
+
+        <dl className="reveal grid grid-cols-2 gap-y-8 pb-14 md:grid-cols-4 lg:pb-16" style={{ '--d': 4 }}>
+          {stats.map((stat, i) => (
+            <div key={stat.label} className="flex items-center gap-5 lg:gap-7">
+              {/* the leaning divider between neighbours; phones show two per row */}
+              {i > 0 && (
+                <Slash className={`text-[56px] bg-neon/35 w-[3px]! ${i % 2 === 0 ? 'max-md:hidden' : ''}`} />
+              )}
+              <div className="flex flex-col-reverse">
+                <dt className="mt-1 text-[15px] text-ink-soft">{stat.label}</dt>
+                <dd className="font-display text-[2.6rem] leading-none font-bold tracking-[-0.03em] lg:text-[3rem]">
+                  {stat.value}
+                </dd>
+              </div>
+            </div>
+          ))}
+        </dl>
       </Container>
 
       <Ticker />
 
       <Container>
-        <section className="py-14 md:py-20" aria-labelledby="selected-work">
-          <div className="reveal-scroll flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <SectionLabel>Selected Work</SectionLabel>
-              <h2 id="selected-work" className="mt-3 font-display text-[clamp(2rem,3.6vw,2.75rem)] leading-tight">
-                Featured Projects
-              </h2>
-            </div>
-            <Link
-              to="/projects"
-              className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent hover:text-accent-dark"
-            >
-              View all {projects.length} projects
-              <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </div>
+        <section className="pt-16 md:pt-24" aria-labelledby="selected-work">
+          <SectionHeading
+            id="selected-work"
+            className="reveal-scroll"
+            aside={
+              <Link
+                viewTransition
+                to="/projects"
+                className="group inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-accent hover:text-accent-dark"
+              >
+                View all {projects.length} projects
+                <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            }
+          >
+            Featured Projects
+          </SectionHeading>
 
-          {/* front-page layout: the lead project, with the next three as sidebar headlines */}
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.3fr_1fr] lg:gap-6">
-            <ProjectCard project={projects[0]} index={0} headingLevel="h3" className="reveal-scroll" />
-            <div className="grid gap-4 lg:grid-rows-3">
-              {projects.slice(1, 4).map((project, i) => (
-                <ProjectMini
-                  key={project.slug}
-                  project={project}
-                  index={i + 1}
-                  className="reveal-scroll"
-                  style={{ '--d': i + 1 }}
-                />
-              ))}
-            </div>
+          <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+            {projects.slice(0, 4).map((project, i) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                className={`reveal-scroll ${cardSpans[i]}`}
+                style={{ '--d': i % 2 }}
+              />
+            ))}
           </div>
         </section>
 
         <Achievements />
 
         <section
-          className="reveal-scroll grid items-center gap-8 border-y-[3px] border-double border-ink/85 py-10 md:grid-cols-[1fr_auto] md:py-14"
+          className="reveal-scroll relative overflow-hidden rounded-panel bg-neon px-6 py-12 text-night sm:px-10 md:px-14 md:py-20"
           aria-labelledby="cta-heading"
         >
-          <div>
-            <SectionLabel>Get in Touch</SectionLabel>
-            <h2 id="cta-heading" className="mt-3 max-w-2xl font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.08]">
+          {/* oversized slashes cut into the panel's right edge */}
+          <div aria-hidden="true" className="absolute -inset-y-6 right-[4%] hidden gap-6 lg:flex">
+            <span className="w-28 -skew-x-12 rounded-[28px] bg-night/10" />
+            <span className="w-14 -skew-x-12 rounded-[28px] bg-night/10" />
+            <span className="w-6 -skew-x-12 rounded-full bg-night/10" />
+          </div>
+
+          <div className="relative max-w-3xl">
+            <h2
+              id="cta-heading"
+              className="font-display text-[clamp(2rem,5vw,3.9rem)] leading-[1.02] font-bold tracking-[-0.035em]"
+            >
               Have a project in mind? Let&apos;s build it together.
             </h2>
-            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink-soft">
+            <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed font-medium">
               Whether it&apos;s a new product, a website for your business or an opportunity to collaborate, I&apos;d love
               to hear about it.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-3 sm:gap-4">
-            <Button to="/contact">
-              Let&apos;s Talk <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
-            </Button>
-            <Button href={`mailto:${profile.email}`} variant="outline">
-              <FiMail aria-hidden="true" /> Email Me
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to="/contact" variant="dark">
+                Let&apos;s Talk
+                <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </Button>
+              <Button href={`mailto:${profile.email}`} variant="darkOutline">
+                <FiMail aria-hidden="true" /> Email Me
+              </Button>
+            </div>
           </div>
         </section>
       </Container>

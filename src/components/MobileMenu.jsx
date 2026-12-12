@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { FiArrowRight, FiX } from 'react-icons/fi';
-import { Button, SocialIcons } from './ui';
-import ThemeToggle from './ThemeToggle';
+import Logo from './Logo';
+import { Button, Slash, SlashList, SocialIcons } from './ui';
 import { navLinks, profile, socials } from '../data/portfolio';
 
 /*
@@ -75,81 +75,68 @@ export default function MobileMenu({ open, onClose, returnFocusRef }) {
           open ? 'translate-x-0 shadow-[-20px_0_60px_-30px_rgba(0,0,0,0.6)]' : 'translate-x-full shadow-none'
         }`}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-ink/80 px-6">
-          <Link to="/" onClick={onClose} className="truncate font-display text-[22px] leading-none text-ink">
-            {profile.name}
-          </Link>
-          <div className="flex shrink-0 items-center gap-1">
-            <ThemeToggle />
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close menu"
-              className="-mr-2 grid h-10 w-10 place-items-center text-[22px] text-ink transition-colors hover:text-accent"
-            >
-              <FiX />
-            </button>
-          </div>
+        <div className="flex h-18 shrink-0 items-center justify-between gap-3 px-5">
+          <Logo onClick={onClose} />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-[20px] text-ink transition-colors hover:border-neon hover:text-accent"
+          >
+            <FiX aria-hidden="true" />
+          </button>
         </div>
 
-        <p className="px-6 pt-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">In this edition</p>
-
-        <nav aria-label="Mobile" className="px-6">
-          <ol>
+        <nav aria-label="Mobile" className="px-5 pt-6">
+          <ul>
             {navLinks.map((link, i) => (
               <li
                 key={link.to}
-                style={{ transitionDelay: open ? `${90 + i * 45}ms` : '0ms' }}
-                className={`border-b border-rule/80 transition duration-500 ease-out motion-reduce:transition-none ${
+                style={{ transitionDelay: open ? `${60 + i * 35}ms` : '0ms' }}
+                className={`transition duration-400 ease-out motion-reduce:transition-none ${
                   open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
                 }`}
               >
                 <NavLink
+                  viewTransition
                   to={link.to}
                   end={link.to === '/'}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `group flex items-center gap-4 py-3.5 ${isActive ? 'text-accent' : 'text-ink'}`
+                    `flex items-center gap-3 py-2.5 font-display text-[30px] leading-tight font-bold tracking-[-0.02em] transition-colors hover:text-accent ${
+                      isActive ? 'text-ink' : 'text-ink-soft'
+                    }`
                   }
                 >
+                  {/* current page: marked by the slash, not colour alone */}
                   {({ isActive }) => (
                     <>
-                      <span className={`w-6 text-[11px] font-semibold tabular-nums ${isActive ? 'text-accent' : 'text-muted'}`}>
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      {/* current page: underlined, not colour alone */}
-                      <span
-                        className={`flex-1 font-display text-[28px] leading-none ${
-                          isActive ? 'underline decoration-2 underline-offset-[7px]' : ''
-                        }`}
-                      >
-                        {link.label}
-                      </span>
-                      <FiArrowRight
-                        aria-hidden="true"
-                        className="text-base opacity-40 transition group-hover:translate-x-0.5 group-hover:opacity-100"
-                      />
+                      {isActive && <Slash />}
+                      {link.label}
                     </>
                   )}
                 </NavLink>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
 
-        <div className="mt-auto border-t border-ink/80 px-6 pt-6 pb-8">
+        <div className="mt-auto px-5 pt-8 pb-8">
           <Button to="/contact" onClick={onClose} className="w-full">
-            Let&apos;s Talk <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            Let&apos;s Talk
+            <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
           </Button>
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <SocialIcons items={socials} />
+            <SlashList items={['Code', 'Build', 'Grow']} className="text-[14px] text-muted" />
+          </div>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-4 block text-center text-[13px] text-ink-soft transition-colors hover:text-accent"
+            className="mt-5 block text-[15px] text-ink-soft transition-colors hover:text-accent"
           >
             {profile.email}
           </a>
-          <SocialIcons items={socials} className="mt-5 justify-center gap-6 text-[18px]" />
-          <p className="mt-6 text-center text-[12px] italic text-muted">Code / Build / Grow</p>
         </div>
       </div>
     </div>,

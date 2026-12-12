@@ -1,28 +1,59 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 export function Container({ className = '', children }) {
-  return <div className={`mx-auto w-full max-w-295 px-5 md:px-10 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-336 px-5 md:px-10 ${className}`}>{children}</div>;
 }
 
-export function SectionLabel({ children, className = '', style }) {
+/** The lime slash from the </> logo, sized to the text around it. */
+export function Slash({ className = 'bg-neon' }) {
   return (
-    <p
-      className={`flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-accent ${className}`}
-      style={style}
+    <span
+      aria-hidden="true"
+      className={`inline-block h-[0.82em] w-[0.14em] shrink-0 -skew-x-12 rounded-full ${className}`}
+    />
+  );
+}
+
+/** Oversized slashes fading out behind the top right of a page; decoration only. */
+export function SlashField() {
+  const bar = 'h-full -skew-x-12 bg-linear-to-b';
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex h-120 justify-end gap-5 overflow-hidden pr-[2vw] mask-[linear-gradient(to_bottom,#000,transparent)] md:h-160 md:gap-8"
     >
-      <span aria-hidden="true" className="h-0.5 w-5 bg-accent shadow-[0_0_8px_var(--color-accent)]" />
-      {children}
+      <span className={`${bar} w-3 from-neon/16 to-neon/2 max-md:hidden`} />
+      <span className={`${bar} w-8 from-neon/14 to-neon/2 md:w-14`} />
+      <span className={`${bar} w-20 from-neon/12 to-neon/2 md:w-36`} />
+      <span className={`${bar} -mr-24 w-32 from-neon/9 to-neon/2 md:w-72`} />
+    </div>
+  );
+}
+
+/** Short phrases separated by slashes: Ideas / Code / Impact. */
+export function SlashList({ items, className = '', style }) {
+  return (
+    <p className={`flex flex-wrap items-center gap-x-[0.5em] gap-y-1 ${className}`} style={style}>
+      {items.map((item, i) => (
+        <Fragment key={item}>
+          {i > 0 && <Slash />}
+          <span>{item}</span>
+        </Fragment>
+      ))}
     </p>
   );
 }
 
 const buttonBase =
-  'group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 text-[13px] font-semibold tracking-wide transition-[background-color,border-color,color,box-shadow] duration-200 disabled:cursor-not-allowed disabled:opacity-70';
+  'group inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3 text-[15px] font-semibold sm:px-6 disabled:cursor-not-allowed disabled:opacity-70';
 
 const buttonVariants = {
-  solid: 'bg-neon text-night hover:bg-neon-soft hover:shadow-neon',
-  outline: 'border border-ink/70 text-ink hover:border-accent hover:text-accent hover:shadow-neon',
+  solid: 'btn-sweep text-night hover:shadow-neon',
+  outline: 'transition-colors duration-200 border border-line text-ink hover:border-accent hover:text-accent',
+  // for use on lime panels
+  dark: 'transition-colors duration-200 bg-night text-white hover:bg-[#242424] focus-visible:outline-night',
+  darkOutline: 'transition-colors duration-200 border border-night/60 text-night hover:border-night hover:bg-night/10 focus-visible:outline-night',
 };
 
 /** Renders a router Link (`to`), an anchor (`href`) or a button. */
@@ -30,7 +61,7 @@ export function Button({ to, href, variant = 'solid', className = '', children, 
   const classes = `${buttonBase} ${buttonVariants[variant]} ${className}`;
   if (to) {
     return (
-      <Link to={to} className={classes} {...rest}>
+      <Link viewTransition to={to} className={classes} {...rest}>
         {children}
       </Link>
     );
@@ -54,6 +85,17 @@ export function hasUrl(url) {
   return Boolean(url) && url !== '#';
 }
 
+/** An email address that wraps after the @ on narrow screens instead of mid-word. */
+export function EmailText({ address }) {
+  const [user, domain] = address.split('@');
+  return (
+    <>
+      {user}@<wbr />
+      {domain}
+    </>
+  );
+}
+
 /** Opens real external URLs in a new tab; local paths stay in place. */
 export function externalProps(href) {
   return /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -63,10 +105,10 @@ export function externalProps(href) {
  * Social profile icons. One whose `href` is still empty shows as a plain icon,
  * and becomes a link as soon as its URL is added in portfolio.js.
  */
-export function SocialIcons({ items, boxed = false, className = '' }) {
-  const box = boxed ? 'grid h-10 w-10 place-items-center border border-rule' : 'block';
+export function SocialIcons({ items, className = '' }) {
+  const box = 'grid h-11 w-11 place-items-center rounded-full border border-rule text-[17px] text-ink';
   return (
-    <ul className={`flex items-center ${className}`}>
+    <ul className={`flex items-center gap-2.5 ${className}`}>
       {items.map(({ label, href, icon: Icon }) => (
         <li key={label}>
           {hasUrl(href) ? (
@@ -74,13 +116,13 @@ export function SocialIcons({ items, boxed = false, className = '' }) {
               href={href}
               aria-label={label}
               title={label}
-              className={`${box} text-ink transition-colors hover:text-accent ${boxed ? 'hover:border-ink' : ''}`}
+              className={`${box} transition-colors hover:border-neon hover:bg-neon hover:text-night`}
               {...externalProps(href)}
             >
               <Icon aria-hidden="true" />
             </a>
           ) : (
-            <span role="img" aria-label={`${label} (link coming soon)`} title={label} className={`${box} text-ink`}>
+            <span role="img" aria-label={`${label} (link coming soon)`} title={label} className={box}>
               <Icon aria-hidden="true" />
             </span>
           )}
@@ -90,31 +132,29 @@ export function SocialIcons({ items, boxed = false, className = '' }) {
   );
 }
 
-export function HandNote({ className = '', style, children }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none select-none font-hand leading-[1.05] text-accent neon-text ${className}`}
-      style={style}
-    >
-      {children}
-    </div>
-  );
-}
-
-const headingSizes = {
-  lg: 'text-[clamp(2.5rem,5.2vw,3.9rem)]',
-  md: 'text-[clamp(2.2rem,3.8vw,3.1rem)]',
-};
-
-export function PageHeading({ children, size = 'lg', className = '', style }) {
+export function PageHeading({ children, className = '', style }) {
   return (
     <h1
-      className={`font-display ${headingSizes[size]} leading-[1.04] tracking-[-0.01em] text-ink ${className}`}
+      className={`font-display text-[clamp(2.4rem,5.4vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.03em] text-ink ${className}`}
       style={style}
     >
       {children}
     </h1>
+  );
+}
+
+/** Section heading with an optional link or note on the right. */
+export function SectionHeading({ id, children, aside, className = '' }) {
+  return (
+    <div className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-3 ${className}`}>
+      <h2
+        id={id}
+        className="font-display text-[clamp(1.85rem,3.6vw,2.9rem)] leading-[1.06] font-bold tracking-[-0.025em] text-ink"
+      >
+        {children}
+      </h2>
+      {aside}
+    </div>
   );
 }
 

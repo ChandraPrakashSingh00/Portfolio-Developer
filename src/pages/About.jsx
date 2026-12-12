@@ -1,45 +1,19 @@
 import { FiArrowRight, FiBriefcase, FiGlobe, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { LuGraduationCap } from 'react-icons/lu';
-import { Button, Container, PageHeading, SectionLabel, usePageTitle } from '../components/ui';
+import { Button, Container, EmailText, PageHeading, usePageTitle } from '../components/ui';
 import { experience, profile } from '../data/portfolio';
 import aboutPhoto from '../assets/about-photo.webp';
 
 const currentRole = experience.find((job) => job.current);
 
 const facts = [
+  currentRole && { label: 'Currently', value: currentRole.role, icon: FiBriefcase },
   { label: 'Location', value: profile.locationFull, icon: FiMapPin },
-  { label: 'Email', value: profile.email, icon: FiMail, href: `mailto:${profile.email}` },
-  { label: 'Phone', value: profile.phone, icon: FiPhone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
   { label: 'Education', value: profile.education, icon: LuGraduationCap },
   { label: 'Languages', value: profile.languages, icon: FiGlobe },
-  currentRole && { label: 'Currently', value: currentRole.role, icon: FiBriefcase },
+  { label: 'Phone', value: profile.phone, icon: FiPhone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
+  { label: 'Email', value: <EmailText address={profile.email} />, icon: FiMail, href: `mailto:${profile.email}` },
 ].filter(Boolean);
-
-function Portrait() {
-  return (
-    <figure className="reveal relative mx-auto w-full max-w-md lg:mx-0" style={{ '--d': 2 }}>
-      <div className="relative pr-4 pb-4">
-        {/* offset lime block, like a print laid over a neon card */}
-        <div aria-hidden="true" className="absolute top-4 right-0 bottom-0 left-4 bg-neon shadow-[0_0_44px_-10px_var(--color-neon)]" />
-        <div className="relative border border-ink/80 bg-paper-light p-2 sm:p-2.5">
-          <img
-            src={aboutPhoto}
-            alt={`Portrait of ${profile.name}`}
-            width="800"
-            height="1000"
-            loading="lazy"
-            decoding="async"
-            className="block aspect-4/5 w-full object-cover"
-          />
-        </div>
-      </div>
-      <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-rule pt-3 text-[10px] font-bold uppercase tracking-[0.16em] sm:text-[10.5px]">
-        <span className="whitespace-nowrap text-ink">{profile.name}</span>
-        <span className="whitespace-nowrap text-muted">{profile.role}</span>
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function About() {
   usePageTitle(
@@ -51,90 +25,85 @@ export default function About() {
 
   return (
     <Container>
-      <section className="py-10 md:py-14">
-        <SectionLabel className="reveal">About Me</SectionLabel>
-        <PageHeading className="reveal mt-4" style={{ '--d': 1 }}>
-          A Little Bit About Me
-        </PageHeading>
+      <section className="pt-10 pb-12 md:pt-16">
+        {/* one column on phones: heading, portrait, story. From lg the portrait takes the left column. */}
+        <div className="grid gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 xl:gap-x-20">
+          <PageHeading className="reveal lg:col-start-2">A Little Bit About Me</PageHeading>
 
-        <div className="mt-10 grid items-start gap-12 md:mt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <Portrait />
+          {/* stays in view while the story scrolls past it */}
+          <figure
+            className="reveal max-w-lg lg:sticky lg:top-26 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-start"
+            style={{ '--d': 1 }}
+          >
+            <img
+              src={aboutPhoto}
+              alt={`Portrait of ${profile.name}`}
+              width="800"
+              height="1000"
+              decoding="async"
+              className="block aspect-4/5 w-full rounded-panel border border-rule object-cover lg:max-h-[calc(100dvh-8.5rem)]"
+            />
+          </figure>
 
-          <article className="reveal max-w-2xl" style={{ '--d': 3 }}>
-            {/* lead paragraph with a newspaper drop cap */}
-            <p className="text-[17px] leading-relaxed text-ink first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-display first-letter:text-[4.6rem] first-letter:leading-[0.78] first-letter:text-accent md:text-[18px]">
+          <div className="lg:col-start-2">
+            <p
+              className="reveal text-[clamp(1.2rem,2vw,1.5rem)] leading-[1.5] font-medium text-ink"
+              style={{ '--d': 1 }}
+            >
               {lead}
             </p>
             {rest.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} className="mt-5 text-[15.5px] leading-relaxed text-ink-soft">
+              <p
+                key={paragraph.slice(0, 24)}
+                className="reveal mt-6 max-w-[65ch] text-[17px] leading-[1.75] text-ink-soft"
+                style={{ '--d': 2 }}
+              >
                 {paragraph}
               </p>
             ))}
-
-            <div className="mt-9 flex flex-wrap items-end justify-between gap-6 border-t border-rule pt-6">
-              <div>
-                <p className="-rotate-3 font-signature text-[2.7rem] leading-none text-ink" aria-hidden="true">
-                  {profile.name}
-                </p>
-                <p className="mt-1 pl-10 text-[12.5px] text-ink-soft">{profile.role}</p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Button to="/contact">
-                  Let&apos;s Talk <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                </Button>
-              </div>
+            <div className="reveal mt-9 flex flex-wrap gap-3" style={{ '--d': 3 }}>
+              <Button to="/contact">
+                Let&apos;s Talk
+                <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </Button>
+              <Button to="/experience" variant="outline">
+                See my experience
+              </Button>
             </div>
-          </article>
+
+            <section aria-labelledby="at-a-glance" className="mt-14 md:mt-20">
+              <h2 id="at-a-glance" className="font-display text-[1.35rem] font-bold tracking-[-0.01em]">
+                At a glance
+              </h2>
+              <dl className="mt-4 border-t border-rule">
+                {facts.map(({ label, value, icon: Icon, href }) => (
+                  <div
+                    key={label}
+                    className="grid grid-cols-[1.25rem_6rem_minmax(0,1fr)] items-baseline gap-x-3 border-b border-rule py-4 text-[16px] sm:grid-cols-[1.25rem_9rem_minmax(0,1fr)]"
+                  >
+                    <Icon aria-hidden="true" className="translate-y-0.5 text-accent" />
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="wrap-break-word">
+                      {href ? (
+                        <a href={href} className="transition-colors hover:text-accent">
+                          {value}
+                        </a>
+                      ) : (
+                        value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </div>
         </div>
 
-        {/* fact box */}
-        <section
-          aria-labelledby="at-a-glance"
-          className="reveal-scroll mt-16 border-y-[3px] border-double border-ink/85 md:mt-20"
-        >
-          <h2
-            id="at-a-glance"
-            className="border-b border-rule py-3 text-[10.5px] font-bold uppercase tracking-[0.18em] text-ink"
-          >
-            At a glance
-          </h2>
-          <dl className="grid sm:grid-cols-2 lg:grid-cols-3">
-            {facts.map(({ label, value, icon: Icon, href }) => (
-              <div
-                key={label}
-                className="flex items-start gap-3.5 border-b border-rule py-5 last:border-b-0 sm:px-5 sm:odd:pl-0 sm:nth-last-[-n+2]:border-b-0 lg:border-l lg:px-6 lg:odd:pl-6 lg:nth-[3n+1]:border-l-0 lg:nth-[3n+1]:pl-0 lg:nth-last-[-n+3]:border-b-0"
-              >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-rule text-[15px] text-accent">
-                  <Icon aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-muted">{label}</dt>
-                  <dd className="mt-1 wrap-break-word text-[15px] text-ink">
-                    {href ? (
-                      <a href={href} className="transition-colors hover:text-accent">
-                        {value}
-                      </a>
-                    ) : (
-                      value
-                    )}
-                  </dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* pull quote */}
-        <figure className="reveal-scroll mx-auto mt-16 max-w-3xl text-center md:mt-20">
-          <span aria-hidden="true" className="block font-display text-7xl leading-[0.5] text-accent">
-            “
-          </span>
-          <blockquote className="mt-4 font-serif text-[clamp(1.5rem,3vw,2.15rem)] font-normal italic leading-snug text-ink">
-            {profile.quote}
+        <figure className="reveal-scroll mt-20 md:mt-32">
+          <blockquote className="max-w-[22ch] font-display text-[clamp(1.9rem,4.8vw,3.9rem)] leading-[1.08] font-bold tracking-[-0.03em] md:max-w-[26ch]">
+            “{profile.quote}”
           </blockquote>
-          <figcaption className="mt-5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-muted">
-            — {profile.name}
-          </figcaption>
+          <figcaption className="mt-6 text-[16px] text-ink-soft">{profile.name}</figcaption>
         </figure>
       </section>
     </Container>

@@ -26,9 +26,10 @@ Almost everything lives in [`src/data/portfolio.js`](src/data/portfolio.js):
 
 - **Links:** fill `liveUrl` / `githubUrl` on a project, or `href` on a social link. Empty links are hidden automatically, so nothing on the site points nowhere.
 - **Project screenshots:** put a 16:10 image (e.g. 1440×900) in `src/assets/projects/` and set its file name as the project's `image`; no import needed.
-- **Photos:** replace `src/assets/hero-portrait.webp` (1023×1364) and `src/assets/about-photo.webp` (800×1000). Keep similar proportions, and update the `width`/`height` attributes in `Home.jsx` / `About.jsx` if they change.
-- **Colours:** light theme tokens live in the `@theme` block of `src/index.css`, and the dark "Night Edition" overrides sit under `[data-theme='dark']`. Visitors switch themes from the navbar, and their choice is remembered.
-- **Share image:** `public/og-image.jpg` (1200×630) is the preview shown when the site is shared.
+- **Photos:** replace `src/assets/hero-portrait.webp` (1023×1364) and `src/assets/about-photo.webp` (800×1000). Keep similar proportions, and update the `width`/`height` attributes in `HeroPortrait.jsx` / `About.jsx` if they change.
+- **Colours and fonts:** the site is dark only. All colour and font tokens live in the `@theme` block of `src/index.css`. Headings use the expanded width of the same font (Archivo) as the text.
+- **The slash:** the lime slash from the `</>` logo is the one recurring shape. `Slash` and `SlashList` in `src/components/ui.jsx` draw it; `HeroPortrait.jsx` uses it to frame the photo, `SlashField` draws it behind inner-page headings, and the page-change animation (`::view-transition` in `src/index.css`) sweeps it across the screen.
+- **Share image:** `public/og-image.jpg` (1200×630) is the preview shown when the site is shared. It repeats the Home headline and photo, so redo it if either changes.
 
 ## Configuration (`.env`)
 
@@ -52,11 +53,10 @@ Build command: `npm run build`. Output directory: `dist`.
 
 ```
 src/
-  components/   Masthead, Navbar, MobileMenu, Footer, ProjectRow, ProjectCard, ProjectPreview, ui helpers
-  pages/        Home, Projects, ProjectDetail, About, Skills, Experience, Contact, NotFound
+  components/   Navbar, MobileMenu, Footer, HeroPortrait, Ticker, ProjectCard, ProjectPanel, ProjectPreview, ui helpers
+  pages/        Home, Projects, ProjectDetail, About, Skills, Experience, Certificates, Contact, NotFound
   data/         portfolio.js (all content)
   assets/       photos
   routes.jsx    route table
-  theme.js      light/dark theme store
 public/         favicon, share image, deploy rewrites
 ```

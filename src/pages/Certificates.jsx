@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiArrowRight, FiAward, FiChevronLeft, FiChevronRight, FiMaximize2, FiX } from 'react-icons/fi';
 import SectionIndex from '../components/SectionIndex';
-import { Button, Container, PageHeading, SectionLabel, usePageTitle } from '../components/ui';
+import { Button, Container, PageHeading, SectionHeading, usePageTitle } from '../components/ui';
 import { certificateCategories, certificates, projects } from '../data/portfolio';
 
 /*
@@ -33,8 +33,7 @@ const groups = certificateCategories
 // The viewer steps through certificates in the order they appear on the page.
 const ordered = groups.flatMap((group) => group.items);
 
-const countLabel = (count) => `${count} ${count === 1 ? 'certificate' : 'certificates'}`;
-const metaLine = (cert) => [cert.issuer, cert.date].filter(Boolean).join(' · ');
+const metaLine = (cert) => [cert.issuer, cert.date].filter(Boolean).join(', ');
 
 function Thumb({ cert, className = '', width = 760, height = 532 }) {
   const src = thumbSrc(cert);
@@ -62,77 +61,65 @@ function ZoomHint({ className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute grid h-9 w-9 place-items-center bg-neon text-[15px] text-night opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${className}`}
+      className={`absolute grid h-11 w-11 place-items-center rounded-full bg-neon text-[16px] text-night opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${className}`}
     >
       <FiMaximize2 />
     </span>
   );
 }
 
-/** The featured certificate, laid out like the lead story on a front page. */
+/** The featured certificate: the letter beside its story. */
 function LeadCertificate({ cert, onOpen }) {
   const project = projects.find((p) => p.slug === cert.project);
 
   return (
-    <article className="flex h-full flex-col border border-ink bg-paper-light">
-      <div className="flex items-center justify-between gap-4 border-b border-ink px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] md:px-7">
-        <span className="flex items-center gap-2 text-accent">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-          Lead story
-        </span>
-        {cert.date && <span className="text-muted">{cert.date}</span>}
-      </div>
+    <article className="grid gap-8 neon-card p-5 sm:p-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-14 lg:p-10">
+      <button
+        type="button"
+        onClick={onOpen}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="group relative block w-full cursor-pointer self-start overflow-hidden rounded-2xl"
+      >
+        <Thumb cert={cert} width={560} height={790} className="aspect-5/6 object-top" />
+        <ZoomHint className="right-4 bottom-4" />
+      </button>
 
-      <div className="grid flex-1 gap-8 p-5 sm:grid-cols-[minmax(0,230px)_1fr] md:p-7 lg:grid-cols-[minmax(0,250px)_1fr] lg:gap-9">
-        {/* offset accent block behind the framed letter, like the About portrait */}
-        <button
-          type="button"
-          onClick={onOpen}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="group relative block w-full max-w-60 self-start pr-3 pb-3 sm:max-w-none"
-        >
-          <span className="absolute top-3 right-0 bottom-0 left-3 bg-neon shadow-[0_0_36px_-10px_var(--color-neon)]" />
-          <span className="relative block border border-ink/80 bg-paper p-1.5">
-            <Thumb cert={cert} width={560} height={790} className="aspect-5/7 object-top" />
-          </span>
-          <ZoomHint className="right-6 bottom-6" />
-        </button>
+      <div className="flex flex-col">
+        <p className="text-[16px] text-accent">{metaLine(cert)}</p>
+        <h3 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,2.9rem)] leading-[1.04] font-bold tracking-[-0.03em]">
+          {cert.title}
+        </h3>
+        <p className="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-ink-soft">{cert.description}</p>
 
-        <div className="flex flex-col">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">{cert.issuer}</p>
-          <h3 className="mt-2 font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.05] text-ink">{cert.title}</h3>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{cert.description}</p>
+        {cert.quote && (
+          <blockquote className="mt-6 max-w-[48ch] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-normal font-medium">
+            “{cert.quote}”
+          </blockquote>
+        )}
 
-          {cert.quote && (
-            <blockquote className="mt-5 border-l-2 border-accent pl-4 font-serif text-[1.05rem] italic leading-snug text-ink">
-              “{cert.quote}”
-            </blockquote>
-          )}
+        {cert.facts?.length > 0 && (
+          <dl className="mt-7 grid gap-x-8 border-t border-rule sm:grid-cols-2">
+            {cert.facts.map(({ label, value }) => (
+              <div key={label} className="border-b border-rule py-3.5">
+                <dt className="text-[14px] text-muted">{label}</dt>
+                <dd className="mt-0.5 text-[16px] leading-snug">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
-          {cert.facts?.length > 0 && (
-            <dl className="mt-6 grid grid-cols-2 border-t border-rule">
-              {cert.facts.map(({ label, value }) => (
-                <div key={label} className="border-b border-rule py-3 pr-3 even:border-l even:pl-4">
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{label}</dt>
-                  <dd className="mt-1 text-[14px] leading-snug text-ink">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          <div className="mt-7 flex flex-wrap gap-3 lg:mt-auto lg:pt-7">
-            <Button type="button" onClick={onOpen}>
-              View certificate
-              <FiMaximize2 aria-hidden="true" />
+        <div className="mt-8 flex flex-wrap gap-3 md:mt-auto md:pt-8">
+          <Button type="button" onClick={onOpen}>
+            View certificate
+            <FiMaximize2 aria-hidden="true" />
+          </Button>
+          {project && (
+            <Button to={`/projects/${project.slug}`} variant="outline">
+              See the {project.title} project
+              <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
             </Button>
-            {project && (
-              <Button to={`/projects/${project.slug}`} variant="outline">
-                See the {project.title} project
-                <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-              </Button>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </article>
@@ -142,79 +129,68 @@ function LeadCertificate({ cert, onOpen }) {
 /** A certificate card; the title button is stretched over the whole card, so any of it opens the viewer. */
 function CertificateCard({ cert, onOpen }) {
   return (
-    <article className="group relative flex flex-col outline-offset-4 outline-accent has-[button:focus-visible]:outline-2">
-      <div className="relative border border-rule bg-paper-light p-2 transition duration-300 group-hover:border-accent/50 group-hover:shadow-lift">
-        <div className="overflow-hidden">
-          <Thumb
-            cert={cert}
-            className="aspect-10/7 transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-        </div>
-        {cert.result && (
-          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-neon px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-night">
-            <FiAward aria-hidden="true" /> {cert.result}
-          </span>
-        )}
+    <article className="group relative flex h-full flex-col overflow-hidden neon-card transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-lift has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent">
+      <div className="relative overflow-hidden border-b border-rule">
+        <Thumb
+          cert={cert}
+          className="aspect-10/7 transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
         <ZoomHint className="right-4 bottom-4" />
       </div>
 
-      <h3 className="mt-4 font-display text-[1.45rem] leading-tight text-ink">
-        <button
-          type="button"
-          onClick={onOpen}
-          className="text-left transition-colors after:absolute after:inset-0 group-hover:text-accent focus-visible:outline-none"
-        >
-          {cert.title}
-          <span className="sr-only"> — view certificate</span>
-        </button>
-      </h3>
-      <p className="mt-1 text-[13px] leading-snug text-muted">{metaLine(cert)}</p>
-      <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">{cert.description}</p>
+      <div className="p-5 sm:p-6">
+        {cert.result && (
+          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-neon px-3 py-1 text-[14px] font-semibold text-night">
+            <FiAward aria-hidden="true" /> {cert.result}
+          </p>
+        )}
+        <h3 className="font-display text-[1.3rem] leading-tight font-bold tracking-[-0.02em]">
+          <button
+            type="button"
+            onClick={onOpen}
+            className="cursor-pointer text-left transition-colors after:absolute after:inset-0 group-hover:text-accent focus-visible:outline-none"
+          >
+            {cert.title}
+            <span className="sr-only"> — view certificate</span>
+          </button>
+        </h3>
+        <p className="mt-1.5 text-[15px] leading-snug text-muted">{metaLine(cert)}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{cert.description}</p>
+      </div>
     </article>
   );
 }
 
 function CertificateGroup({ group, index, onOpen }) {
   const first = index === 0;
+  const cards = group.items.filter((cert) => !cert.featured);
+  const open = (cert) => () => onOpen(ordered.indexOf(cert));
+
   return (
     <section
       id={group.id}
       tabIndex={-1}
       aria-labelledby={`${group.id}-title`}
-      className={`${first ? 'reveal' : 'reveal-scroll border-t border-rule'} scroll-mt-16 py-10 focus:outline-none md:py-12`}
-      style={first ? { '--d': 4 } : undefined}
+      className={`${first ? 'reveal mt-12 md:mt-16' : 'reveal-scroll mt-16 md:mt-24'} scroll-mt-24 focus:outline-none`}
+      style={first ? { '--d': 3 } : undefined}
     >
-      <div className="flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="font-display text-[2.75rem] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-accent)] opacity-80"
-        >
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <h2 id={`${group.id}-title`} className="font-display text-[clamp(1.7rem,2.8vw,2.25rem)] leading-tight text-ink">
-          {group.title}
-        </h2>
-        {/* the index above already lists the counts, so phones skip them here */}
-        <span aria-hidden="true" className="hidden h-px flex-1 bg-rule sm:block" />
-        <span className="hidden text-[10.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap text-accent sm:block">
-          {countLabel(group.items.length)}
-        </span>
-      </div>
+      <SectionHeading id={`${group.id}-title`}>{group.title}</SectionHeading>
 
-      <ul className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-        {group.items.map((cert) => {
-          const open = () => onOpen(ordered.indexOf(cert));
-          return cert.featured ? (
-            <li key={cert.title} className="md:col-span-2 lg:row-span-2">
-              <LeadCertificate cert={cert} onOpen={open} />
-            </li>
-          ) : (
+      <div className="mt-7 space-y-5 md:mt-9 lg:space-y-6">
+        {group.items
+          .filter((cert) => cert.featured)
+          .map((cert) => (
+            <LeadCertificate key={cert.title} cert={cert} onOpen={open(cert)} />
+          ))}
+        {/* two cards share the row in halves, three or more in thirds */}
+        <ul className={`grid gap-5 md:grid-cols-2 lg:gap-6 ${cards.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+          {cards.map((cert) => (
             <li key={cert.title}>
-              <CertificateCard cert={cert} onOpen={open} />
+              <CertificateCard cert={cert} onOpen={open(cert)} />
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -257,7 +233,7 @@ function Viewer({ index, onChange, onClose }) {
   };
 
   const control =
-    'grid h-11 w-11 shrink-0 place-items-center border border-white/25 bg-black/40 text-[20px] text-white transition-colors hover:border-neon hover:bg-black/70 hover:text-neon focus-visible:outline-white';
+    'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 bg-black/60 text-[20px] text-white transition-colors hover:border-neon hover:bg-black/70 hover:text-neon focus-visible:outline-white';
 
   return (
     <dialog
@@ -270,7 +246,7 @@ function Viewer({ index, onChange, onClose }) {
       {cert && (
         <div className="flex h-full flex-col" onClick={closeOnBackdrop}>
           <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6" onClick={closeOnBackdrop}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">
+            <p className="text-[15px] text-white/70 tabular-nums">
               {index + 1} / {ordered.length}
             </p>
             <button type="button" onClick={close} aria-label="Close" className={control}>
@@ -307,10 +283,10 @@ function Viewer({ index, onChange, onClose }) {
           </div>
 
           <div className="px-4 pt-4 pb-5 text-center md:px-6 md:pb-6" onClick={closeOnBackdrop}>
-            <h2 id="viewer-title" className="font-display text-[1.45rem] leading-tight md:text-[1.7rem]">
+            <h2 id="viewer-title" className="font-display text-[1.35rem] leading-tight font-bold tracking-[-0.02em] md:text-[1.6rem]">
               {cert.title}
             </h2>
-            <p className="mt-1 text-[13px] text-white/70">{metaLine(cert)}</p>
+            <p className="mt-1 text-[15px] text-white/70">{metaLine(cert)}</p>
           </div>
         </div>
       )}
@@ -327,27 +303,17 @@ export default function Certificates() {
 
   return (
     <Container>
-      <section className="py-10 md:py-14">
-        <SectionLabel className="reveal">Certificates</SectionLabel>
-        <PageHeading className="reveal mt-4" style={{ '--d': 1 }}>
-          Certificates &amp; Recognition
-        </PageHeading>
-        <p className="reveal mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft" style={{ '--d': 2 }}>
+      <section className="pt-10 pb-12 md:pt-16">
+        <PageHeading className="reveal">Certificates &amp; Recognition</PageHeading>
+        <p className="reveal mt-6 max-w-[52ch] text-[17px] leading-relaxed text-ink-soft" style={{ '--d': 1 }}>
           Recognition, hackathons and courses from along the way. Open any certificate to see it in full.
         </p>
 
         <SectionIndex
-          label="Certificate index"
           navLabel="Certificate groups"
-          summary={
-            <>
-              <strong className="font-semibold text-ink">{countLabel(certificates.length)}</strong> in {groups.length}{' '}
-              groups
-            </>
-          }
-          items={groups.map((group) => ({ id: group.id, title: group.title, meta: countLabel(group.items.length) }))}
-          className="reveal mt-10"
-          style={{ '--d': 3 }}
+          items={groups.map((group) => ({ id: group.id, title: group.title, count: group.items.length }))}
+          className="reveal mt-8"
+          style={{ '--d': 2 }}
         />
 
         {groups.map((group, i) => (

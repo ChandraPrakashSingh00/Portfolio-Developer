@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom';
-import Masthead from './Masthead';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { SlashField } from './ui';
 
 /** Marks `.reveal-scroll` blocks as visible the first time they enter the viewport. */
 function useRevealOnScroll(pathname) {
@@ -25,6 +25,22 @@ function useRevealOnScroll(pathname) {
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [pathname]);
+}
+
+/** Feeds the pointer's position to the panel under it, for the light that follows (see .neon-card). */
+function usePanelLight() {
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return undefined;
+    const onMove = (e) => {
+      const panel = e.target.closest?.('.neon-card');
+      if (!panel) return;
+      const box = panel.getBoundingClientRect();
+      panel.style.setProperty('--mx', `${e.clientX - box.left}px`);
+      panel.style.setProperty('--my', `${e.clientY - box.top}px`);
+    };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    return () => document.removeEventListener('pointermove', onMove);
+  }, []);
 }
 
 /*
@@ -60,17 +76,19 @@ export default function Layout() {
   const { pathname } = useLocation();
   useRevealOnScroll(pathname);
   useFocusOnNavigate(pathname);
+  usePanelLight();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      {/* Home has its own slashes around the portrait */}
+      {pathname !== '/' && <SlashField />}
       <a
         href="#main"
         onClick={skipToContent}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-neon focus:px-4 focus:py-2 focus:text-night"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-neon focus:px-5 focus:py-2.5 focus:font-semibold focus:text-night"
       >
         Skip to content
       </a>
-      <Masthead />
       {/* sibling of the page content so it can stay pinned for the whole scroll */}
       <Navbar />
       {/* keyed so each page replays its entrance animation */}

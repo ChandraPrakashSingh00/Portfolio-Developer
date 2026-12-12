@@ -1,15 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { FiArrowRight, FiArrowUpRight, FiCheck, FiCopy, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
-import {
-  Container,
-  HandNote,
-  PageHeading,
-  SectionLabel,
-  SocialIcons,
-  externalProps,
-  usePageTitle,
-} from '../components/ui';
+import { FiArrowRight, FiCheck, FiCopy, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { Button, Container, EmailText, PageHeading, SocialIcons, externalProps, usePageTitle } from '../components/ui';
 import { experience, profile, socials } from '../data/portfolio';
 
 // Optional Formspree endpoint (set VITE_FORM_ENDPOINT in .env). Without it the
@@ -18,14 +10,6 @@ const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT?.trim();
 
 // wa.me needs the number as digits only (country code included, no "+" or spaces)
 const whatsappUrl = `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`;
-// lets a long address wrap after the @ instead of mid-word
-const [emailUser, emailDomain] = profile.email.split('@');
-const emailWithBreak = (
-  <>
-    {emailUser}@<wbr />
-    {emailDomain}
-  </>
-);
 const telUrl = `tel:${profile.phone.replace(/\s/g, '')}`;
 const isFreelancing = experience.some((job) => job.current && job.type === 'Freelance');
 
@@ -81,7 +65,7 @@ function LocalTime() {
 function Field({ id, label, error, children, className = '' }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink">
+      <label htmlFor={id} className="block text-[15px] font-semibold text-ink">
         {label}{' '}
         <span aria-hidden="true" className="text-accent">
           *
@@ -89,7 +73,7 @@ function Field({ id, label, error, children, className = '' }) {
       </label>
       <div className="mt-2">{children}</div>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-[12px] text-danger">
+        <p id={`${id}-error`} className="mt-1.5 text-[14px] text-danger">
           {error}
         </p>
       )}
@@ -98,39 +82,27 @@ function Field({ id, label, error, children, className = '' }) {
 }
 
 const inputClass =
-  'w-full border bg-paper px-3.5 py-3 text-[15px] text-ink placeholder:text-muted/80 transition-[color,background-color,border-color,box-shadow] focus:border-accent focus:bg-paper-light focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-neon)_18%,transparent)] focus:outline-none disabled:opacity-60';
+  'w-full rounded-xl border bg-paper px-4 py-3 text-[16px] text-ink placeholder:text-muted transition-[color,background-color,border-color,box-shadow] focus:border-accent focus:bg-paper-light focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-neon)_18%,transparent)] focus:outline-none disabled:opacity-60';
 
-function DirectLine({ icon: Icon, label, value, href, action, children }) {
+function DirectLine({ icon: Icon, label, value, href, children }) {
   return (
-    <li className="group flex items-center gap-4 border-b border-rule py-4 last:border-b-0">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-rule bg-paper text-[16px] text-accent transition group-hover:border-neon group-hover:bg-neon group-hover:text-night group-hover:shadow-neon">
-        <Icon aria-hidden="true" />
-      </span>
+    <li className="flex items-center gap-4 border-b border-rule py-4">
+      <Icon aria-hidden="true" className="shrink-0 text-[19px] text-accent" />
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{label}</p>
+        <p className="text-[14px] text-muted">{label}</p>
         {href ? (
           <a
             href={href}
-            className="mt-0.5 block wrap-break-word text-[14px] text-ink sm:text-[15px] transition-colors hover:text-accent"
+            className="block wrap-break-word text-[17px] font-medium transition-colors hover:text-accent"
             {...externalProps(href)}
           >
             {value}
           </a>
         ) : (
-          <p className="mt-0.5 text-[15px] text-ink">{value}</p>
+          <p className="text-[17px] font-medium">{value}</p>
         )}
       </div>
       {children}
-      {action && href && (
-        <a
-          href={href}
-          aria-label={`${action}: ${value}`}
-          className="hidden shrink-0 items-center gap-1 text-[12px] font-semibold text-ink-soft transition-colors hover:text-accent sm:inline-flex"
-          {...externalProps(href)}
-        >
-          {action} <FiArrowUpRight aria-hidden="true" />
-        </a>
-      )}
     </li>
   );
 }
@@ -216,239 +188,187 @@ export default function Contact() {
 
   return (
     <Container>
-      <section className="py-10 md:py-14">
-        {/* header */}
-        <div className="flex items-end justify-between gap-8">
-          <div className="max-w-2xl">
-            <SectionLabel className="reveal">Get in Touch</SectionLabel>
-            <PageHeading className="reveal mt-4" style={{ '--d': 1 }}>
-              Let&apos;s Work Together
-            </PageHeading>
-            <p className="reveal mt-4 max-w-lg text-[15.5px] leading-relaxed text-ink-soft" style={{ '--d': 2 }}>
-              Have a project in mind, an opportunity to share or just want to say hello? Write to me below or reach me
-              directly. I&apos;d love to hear from you.
-            </p>
+      <section className="grid gap-12 pt-10 pb-12 md:pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 xl:gap-20">
+        {/* introduction and direct lines */}
+        <div>
+          <PageHeading className="reveal">Let&apos;s Work Together</PageHeading>
+          <p className="reveal mt-6 max-w-[50ch] text-[17px] leading-relaxed text-ink-soft" style={{ '--d': 1 }}>
+            Have a project in mind, an opportunity to share or just want to say hello? Write to me here or reach me
+            directly. I&apos;d love to hear from you.
+          </p>
+
+          <div className="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ '--d': 2 }}>
+            <Button href={whatsappUrl}>
+              <FaWhatsapp aria-hidden="true" className="text-[18px]" /> Message on WhatsApp
+            </Button>
+            {isFreelancing && (
+              <p className="flex items-center gap-2.5 text-[15px]">
+                <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-accent/60 motion-reduce:animate-none" />
+                  <span className="relative h-2.5 w-2.5 rounded-full bg-accent" />
+                </span>
+                Available for freelance projects
+              </p>
+            )}
           </div>
 
-          <HandNote className="reveal mr-6 -mb-6 hidden shrink-0 -rotate-6 text-[28px] lg:block" style={{ '--d': 2 }}>
-            <span className="block">Let&apos;s build</span>
-            <span className="block pl-6">something great</span>
-            <svg viewBox="0 0 90 60" className="mt-1 ml-4 w-16 -scale-x-100" fill="none" aria-hidden="true">
-              <path d="M6 6 C 10 40, 40 55, 80 38" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              <path d="M70 31 L81 38 L69 44" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </HandNote>
-        </div>
-
-        {/* status strip */}
-        <div
-          className="reveal mt-10 grid grid-cols-1 gap-y-3 border-y-[3px] border-double border-ink/85 py-4 text-[13.5px] text-ink-soft sm:grid-cols-2 lg:grid-cols-3"
-          style={{ '--d': 3 }}
-        >
-          {isFreelancing && (
-            <p className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-accent/60 motion-reduce:animate-none" />
-                <span className="relative h-2.5 w-2.5 rounded-full bg-accent" />
-              </span>
-              <span>
-                <strong className="font-semibold text-ink">Available</strong> for freelance projects
-              </span>
-            </p>
-          )}
-          <p className="flex items-center gap-2.5 lg:justify-center">
-            <FiMapPin aria-hidden="true" className="shrink-0 text-accent" />
-            <span>
-              Greater Noida · <LocalTime /> IST
-            </span>
-          </p>
-          <a
-            href={whatsappUrl}
-            className="group flex items-center gap-2.5 transition-colors hover:text-accent lg:justify-end"
-            {...externalProps(whatsappUrl)}
-          >
-            <FaWhatsapp aria-hidden="true" className="shrink-0 text-[15px] text-accent" />
-            <span>
-              Prefer chat? <strong className="font-semibold text-ink group-hover:text-accent">Message on WhatsApp</strong>
-            </span>
-            <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-          </a>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-          {/* letter */}
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="reveal relative border border-ink/80 bg-paper-light shadow-[10px_10px_0_0_color-mix(in_oklab,var(--color-neon)_20%,transparent)]"
-            style={{ '--d': 4 }}
-            aria-labelledby="write-to-me"
-            aria-busy={sending}
-          >
-            <div className="flex items-center justify-between gap-4 border-b border-ink/80 px-6 py-3 md:px-8">
-              <h2 id="write-to-me" className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-ink">
-                Write to me
-              </h2>
-              <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
-                <span className="text-accent">*</span> Required
-              </span>
-            </div>
-
-            {/* flex gap (not space-y) so the hidden status line adds no trailing space */}
-            <div className="flex flex-col gap-6 p-6 md:p-8">
-              <fieldset>
-                <legend className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink">
-                  What&apos;s it about? <span className="font-semibold normal-case tracking-normal text-muted">(optional)</span>
-                </legend>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {topics.map((topic) => (
-                    <label
-                      key={topic}
-                      className="cursor-pointer border border-rule bg-paper px-3.5 py-2 text-[13px] text-ink-soft transition-colors select-none hover:border-ink hover:text-ink has-checked:border-neon has-checked:bg-neon has-checked:text-night has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
-                    >
-                      <input
-                        type="radio"
-                        name="topic"
-                        value={topic}
-                        checked={form.topic === topic}
-                        onChange={update}
-                        disabled={sending}
-                        className="sr-only"
-                      />
-                      {topic}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                <Field id="name" label="Your name" error={errors.name}>
-                  <input type="text" autoComplete="name" placeholder="Jane Doe" maxLength={80} {...fieldProps('name')} />
-                </Field>
-                <Field id="email" label="Your email" error={errors.email}>
-                  <input
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    placeholder="jane@company.com"
-                    maxLength={120}
-                    {...fieldProps('email')}
-                  />
-                </Field>
-              </div>
-
-              <Field id="message" label="Message" error={errors.message}>
-                <textarea
-                  rows={6}
-                  placeholder="Tell me about your project, timeline or idea…"
-                  maxLength={2000}
-                  {...fieldProps('message')}
-                />
-              </Field>
-
-              {/* spam trap: invisible to people, irresistible to bots */}
-              <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-                <label htmlFor="company">Company</label>
-                <input
-                  id="company"
-                  name="_gotcha"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                />
-              </div>
-
-              <div className="flex flex-col gap-4 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[12.5px] text-muted">
-                  {FORM_ENDPOINT ? 'Your message comes straight to my inbox.' : 'Sending opens your email app with the message ready.'}
-                </p>
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className="group inline-flex shrink-0 items-center justify-center gap-2.5 bg-neon px-6 py-3 text-[13px] font-semibold tracking-wide text-night transition-[background-color,box-shadow] hover:bg-neon-soft hover:shadow-neon disabled:cursor-wait disabled:opacity-75"
-                >
-                  {sending ? (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-night/40 border-t-night"
-                      />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send message
-                      <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div
-                role="status"
-                aria-live="polite"
-                className={`${statusMessages[status] ? '' : 'sr-only'} ${
-                  status === 'error' ? 'border-danger text-danger' : 'border-rule text-ink-soft'
-                } border-l-2 bg-paper py-3 pr-3 pl-4 text-[13.5px]`}
+          <div className="reveal mt-10" style={{ '--d': 3 }}>
+            <ul className="border-t border-rule">
+              <DirectLine
+                icon={FiMail}
+                label="Email"
+                value={<EmailText address={profile.email} />}
+                href={`mailto:${profile.email}`}
               >
-                {statusMessages[status] ?? ''}
-                {(status === 'mailto' || status === 'error') && (
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    className="mt-2 flex items-center gap-1.5 font-semibold text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                  >
-                    {copied ? 'Copied!' : `Copy ${profile.email}`}
-                  </button>
-                )}
-              </div>
-            </div>
-          </form>
-
-          {/* direct lines */}
-          <aside className="reveal" style={{ '--d': 5 }} aria-labelledby="direct-lines">
-            <h2
-              id="direct-lines"
-              className="border-b border-ink/80 pb-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-ink"
-            >
-              Direct lines
-            </h2>
-            <ul>
-              <DirectLine icon={FiMail} label="Email" value={emailWithBreak} href={`mailto:${profile.email}`}>
                 <button
                   type="button"
                   onClick={copyEmail}
                   aria-label={copied ? 'Email address copied' : 'Copy email address'}
                   title={copied ? 'Copied!' : 'Copy'}
-                  className="grid h-9 w-9 shrink-0 place-items-center border border-rule text-[14px] text-ink transition-colors hover:border-ink hover:text-accent"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-rule text-[16px] transition-colors hover:border-neon hover:text-accent"
                 >
                   {copied ? <FiCheck aria-hidden="true" className="text-accent" /> : <FiCopy aria-hidden="true" />}
                 </button>
               </DirectLine>
-              <DirectLine icon={FiPhone} label="Phone" value={profile.phone} href={telUrl} action="Call" />
-              <DirectLine icon={FaWhatsapp} label="WhatsApp" value={profile.whatsapp} href={whatsappUrl} action="Chat" />
+              <DirectLine icon={FiPhone} label="Phone" value={profile.phone} href={telUrl} />
               <DirectLine icon={FiMapPin} label="Based in" value={profile.locationFull}>
-                <span className="shrink-0 text-[12px] text-muted">IST · UTC+5:30</span>
+                <p className="shrink-0 text-right text-[14px] text-muted">
+                  <LocalTime /> IST
+                </p>
               </DirectLine>
             </ul>
+            <SocialIcons items={socials} className="mt-7" />
+          </div>
+        </div>
 
-            <div className="mt-8">
-              <h3 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted">Find me online</h3>
-              <SocialIcons items={socials} boxed className="mt-3 gap-2.5 text-[16px]" />
+        {/* form */}
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="reveal relative self-start neon-card p-5 sm:p-8 lg:p-10"
+          style={{ '--d': 2 }}
+          aria-labelledby="write-to-me"
+          aria-busy={sending}
+        >
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="write-to-me" className="font-display text-[clamp(1.5rem,2.4vw,1.9rem)] font-bold tracking-[-0.025em]">
+              Write to me
+            </h2>
+            <span className="text-[14px] text-muted">
+              <span className="text-accent">*</span> Required
+            </span>
+          </div>
+
+          {/* flex gap (not space-y) so the hidden status line adds no trailing space */}
+          <div className="mt-7 flex flex-col gap-6">
+            <fieldset>
+              <legend className="text-[15px] font-semibold text-ink">
+                What&apos;s it about? <span className="font-normal text-muted">(optional)</span>
+              </legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {topics.map((topic) => (
+                  <label
+                    key={topic}
+                    className="cursor-pointer rounded-full border border-rule bg-paper px-4 py-2 text-[15px] text-ink-soft transition-colors select-none hover:border-accent hover:text-ink has-checked:border-neon has-checked:bg-neon has-checked:font-medium has-checked:text-night has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+                  >
+                    <input
+                      type="radio"
+                      name="topic"
+                      value={topic}
+                      checked={form.topic === topic}
+                      onChange={update}
+                      disabled={sending}
+                      className="sr-only"
+                    />
+                    {topic}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field id="name" label="Your name" error={errors.name}>
+                <input type="text" autoComplete="name" placeholder="Jane Doe" maxLength={80} {...fieldProps('name')} />
+              </Field>
+              <Field id="email" label="Your email" error={errors.email}>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder="jane@company.com"
+                  maxLength={120}
+                  {...fieldProps('email')}
+                />
+              </Field>
             </div>
 
-            <figure className="mt-8 border-t border-rule pt-6">
-              <span aria-hidden="true" className="block font-display text-5xl leading-[0.4] text-accent">
-                “
-              </span>
-              <blockquote className="mt-2 pl-5 font-serif text-[1.1rem] font-normal italic leading-snug text-ink">
-                Good software starts with a good conversation.
-              </blockquote>
-            </figure>
-          </aside>
-        </div>
+            <Field id="message" label="Message" error={errors.message}>
+              <textarea
+                rows={6}
+                placeholder="Tell me about your project, timeline or idea…"
+                maxLength={2000}
+                {...fieldProps('message')}
+              />
+            </Field>
+
+            {/* spam trap: invisible to people, irresistible to bots */}
+            <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
+              <label htmlFor="company">Company</label>
+              <input
+                id="company"
+                name="_gotcha"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-[30ch] text-[14px] text-muted">
+                {FORM_ENDPOINT
+                  ? 'Your message comes straight to my inbox.'
+                  : 'Sending opens your email app with the message ready.'}
+              </p>
+              <Button type="submit" disabled={sending} className="shrink-0 disabled:cursor-wait">
+                {sending ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-night/40 border-t-night"
+                    />
+                    Sending…
+                  </>
+                ) : (
+                  <>
+                    Send message
+                    <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                  </>
+                )}
+              </Button>
+            </div>
+
+            <div
+              role="status"
+              aria-live="polite"
+              className={`${statusMessages[status] ? '' : 'sr-only'} ${
+                status === 'error' ? 'border-danger text-danger' : 'border-line text-ink'
+              } rounded-xl border bg-paper px-4 py-3 text-[15px]`}
+            >
+              {statusMessages[status] ?? ''}
+              {(status === 'mailto' || status === 'error') && (
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="mt-2 flex items-center gap-1.5 font-semibold text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                >
+                  {copied ? 'Copied!' : `Copy ${profile.email}`}
+                </button>
+              )}
+            </div>
+          </div>
+        </form>
       </section>
     </Container>
   );
