@@ -160,12 +160,12 @@ export function SectionHeading({ id, children, aside, className = '' }) {
 
 const SITE_NAME = 'Chandra Prakash Singh';
 const DEFAULT_DESCRIPTION =
-  'Chandra Prakash Singh — Software Developer & Web Enthusiast from Greater Noida, India. Building modern, scalable and user-friendly web applications.';
+  'Chandra Prakash Singh — Software Engineer & Web Enthusiast from Greater Noida, India. Building modern, scalable and user-friendly web applications.';
 
 /** Sets the tab title and meta description for the current page. */
 export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
   useEffect(() => {
-    document.title = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Software Developer`;
+    document.title = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Software Engineer`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 }

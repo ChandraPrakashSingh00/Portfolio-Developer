@@ -26,14 +26,14 @@ export default function Home() {
               className="reveal mt-4 font-display text-[clamp(2.5rem,5.5vw,5.1rem)] leading-none font-bold tracking-[-0.035em]"
               style={{ '--d': 1 }}
             >
-              Software Developer Building <span className="text-accent">Digital Experiences.</span>
+              Software Engineer Building <span className="text-accent">Digital Experiences.</span>
             </h1>
 
             <p
               className="reveal mt-7 max-w-[54ch] text-[17px] leading-relaxed text-ink-soft"
               style={{ '--d': 2 }}
             >
-              I&apos;m {profile.name}, a passionate software developer focused on creating modern, scalable and
+              I&apos;m {profile.name}, a passionate software engineer focused on creating modern, scalable and
               user-friendly web applications. I love solving real-world problems with clean code and creative ideas.
             </p>
 

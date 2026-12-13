@@ -18,7 +18,7 @@ const facts = [
 export default function About() {
   usePageTitle(
     'About',
-    'About Chandra Prakash Singh — a software developer from Greater Noida with a B.C.A in Computer Applications, an internship at DIGI GROUP, a year at Tirahuttech, an IIT Roorkee project and freelance client work.',
+    'About Chandra Prakash Singh — a software engineer from Greater Noida with a B.C.A in Computer Applications, an internship at DIGI GROUP, a year at Tirahuttech, an IIT Roorkee project and freelance client work.',
   );
 
   const [lead, ...rest] = profile.bio;

@@ -27,8 +27,8 @@ import { LuAtom, LuPuzzle } from 'react-icons/lu';
 
 export const profile = {
   name: 'Chandra Prakash Singh',
-  role: 'Software Developer',
-  tagline: 'Software Developer & Web Enthusiast',
+  role: 'Software Engineer',
+  tagline: 'Software Engineer & Web Enthusiast',
   location: 'Greater Noida, India',
   locationFull: 'Greater Noida, U.P., India',
   email: 'chandraprakashsingh281@gmail.com',
@@ -39,7 +39,7 @@ export const profile = {
   established: 2025,
   // About page story, one string per paragraph
   bio: [
-    'Hello! I’m Chandra Prakash Singh, a software developer from Greater Noida with a B.C.A in Computer Applications and a strong foundation in web development. I enjoy building scalable, user-friendly applications and I’m always learning new technologies.',
+    'Hello! I’m Chandra Prakash Singh, a software engineer from Greater Noida with a B.C.A in Computer Applications and a strong foundation in web development. I enjoy building scalable, user-friendly applications and I’m always learning new technologies.',
     'My journey started with an internship at DIGI GROUP in 2024, followed by a year as a full stack developer at Tirahuttech and a project with IIT Roorkee. Today I work with clients as a freelance developer.',
     'Along the way I’ve built projects like Shelf UI, an open-source React component library, and Menuo, a digital menu platform for restaurants. My goal is to keep working on meaningful projects and grow as a full stack developer.',
   ],
