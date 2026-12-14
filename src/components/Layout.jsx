@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import NeuralField from './NeuralField';
 import { SlashField } from './ui';
 
 /** Marks `.reveal-scroll` blocks as visible the first time they enter the viewport. */
@@ -80,6 +81,7 @@ export default function Layout() {
 
   return (
     <div className="relative flex min-h-screen flex-col">
+      <NeuralField />
       {/* Home has its own slashes around the portrait */}
       {pathname !== '/' && <SlashField />}
       <a

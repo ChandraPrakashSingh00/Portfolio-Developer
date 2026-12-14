@@ -173,6 +173,11 @@
   }
 }
 
+/* the network behind every page starts below the navbar, so the logo and links stay clear of it */
+.neural-field {
+  mask-image: linear-gradient(to bottom, transparent 4.5rem, #000 9rem);
+}
+
 @keyframes rise {
   from {
     opacity: 0;

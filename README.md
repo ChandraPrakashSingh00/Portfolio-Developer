@@ -29,6 +29,7 @@ Almost everything lives in [`src/data/portfolio.js`](src/data/portfolio.js):
 - **Photos:** replace `src/assets/hero-portrait.webp` (1023×1364) and `src/assets/about-photo.webp` (800×1000). Keep similar proportions, and update the `width`/`height` attributes in `HeroPortrait.jsx` / `About.jsx` if they change.
 - **Colours and fonts:** the site is dark only. All colour and font tokens live in the `@theme` block of `src/index.css`. Headings use the expanded width of the same font (Archivo) as the text.
 - **The slash:** the lime slash from the `</>` logo is the one recurring shape. `Slash` and `SlashList` in `src/components/ui.jsx` draw it; `HeroPortrait.jsx` uses it to frame the photo, `SlashField` draws it behind inner-page headings, and the page-change animation (`::view-transition` in `src/index.css`) sweeps it across the screen.
+- **Background animation:** `NeuralField.jsx` draws the neural network behind every page. The `neon(…)` values in `draw` set how bright it is, `EDGE_MS` how fast signals travel. It starts below the navbar (`.neural-field` in `src/index.css`) and stands still for visitors who prefer reduced motion.
 - **Share image:** `public/og-image.jpg` (1200×630) is the preview shown when the site is shared. It repeats the Home headline and photo, so redo it if either changes.
 
 ## Configuration (`.env`)
