@@ -155,6 +155,7 @@ export default function Achievements() {
     <section className="py-16 md:py-24" aria-labelledby="achievements">
       <SectionHeading
         id="achievements"
+        eyebrow="03 / Milestones"
         className="reveal-scroll"
         aside={
           certificates.length > 0 && (

@@ -22,7 +22,7 @@ import {
 } from 'react-icons/si';
 import { FaCss3Alt, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 import { VscVscode } from 'react-icons/vsc';
-import { FiBookOpen, FiCode } from 'react-icons/fi';
+import { FiBookOpen, FiCode, FiLayers, FiMonitor, FiPenTool, FiServer, FiShoppingBag } from 'react-icons/fi';
 import { LuAtom, LuPuzzle } from 'react-icons/lu';
 
 export const profile = {
@@ -41,14 +41,15 @@ export const profile = {
   bio: [
     'Hello! I’m Chandra Prakash Singh, a software engineer from Greater Noida with a B.C.A in Computer Applications and a strong foundation in web development. I enjoy building scalable, user-friendly applications and I’m always learning new technologies.',
     'My journey started with an internship at DIGI GROUP in 2024, followed by a year as a full stack developer at Tirahuttech and a project with IIT Roorkee. Today I work with clients as a freelance developer.',
-    'Along the way I’ve built projects like Shelf UI, an open-source React component library, and Menuo, a digital menu platform for restaurants. My goal is to keep working on meaningful projects and grow as a full stack developer.',
+    'Along the way I’ve built products like Shelf UI, an open-source React component library, and Menuo, a digital menu platform for restaurants. My goal is to keep working on meaningful products and grow as a full stack developer.',
   ],
   quote: 'Technology is best when it brings people together and creates real value.',
 };
 
 export const navLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Projects', to: '/projects' },
+  { label: 'Products', to: '/products' },
+  { label: 'Services', to: '/services' },
   { label: 'About', to: '/about' },
   { label: 'Skills', to: '/skills' },
   { label: 'Experience', to: '/experience' },
@@ -58,13 +59,14 @@ export const navLinks = [
 
 export const stats = [
   { value: '3+', label: 'Years Learning' },
-  { value: '10+', label: 'Projects Completed' },
+  { value: '10+', label: 'Products Built' },
   { value: '8+', label: 'Happy Clients' },
   { value: '100%', label: 'Passion' },
 ];
 
 // `image` is a file in src/assets/projects/ (16:10 screenshot, e.g. 1440×900).
 // Fill `liveUrl` / `githubUrl` to show those buttons; leave them empty to hide them.
+// Shown on the site as "Products", at /products.
 export const projects = [
   {
     slug: 'hsrif',
@@ -149,6 +151,27 @@ export const projects = [
     ],
     image: 'menuo.webp',
     liveUrl: 'https://menuo-five.vercel.app',
+    githubUrl: '',
+  },
+  {
+    slug: 'hk-wedding-events',
+    title: 'H.K Wedding Events',
+    category: 'Wedding & Events Website',
+    summary:
+      'Website for a wedding decoration and catering business in Greater Noida West, with service pages, a video tour and WhatsApp bookings.',
+    description:
+      'The website for H.K. Wedding Event’s & Caterers, a wedding decoration, catering and event management business near Gaur City, Greater Noida West. Seven service pages cover haldi, mehndi, flower, bridal entry, tent, birthday and kitty party decoration. A gallery and a video tour with chapters walk visitors through a real venue, from the flower entry gate to the banquet hall, and the booking form collects the event type, date, guest count and venue, then sends the enquiry straight to WhatsApp. Local business structured data, search titles and link previews help nearby families find it.',
+    tags: ['React', 'Vite', 'Local SEO', 'WhatsApp'],
+    stack: ['React', 'Vite', 'Custom CSS', 'Pre-rendered pages', 'Schema.org', 'WhatsApp'],
+    features: [
+      'Seven decoration and event service pages',
+      'Photo gallery and a video tour with chapters',
+      'Booking form that sends enquiries to WhatsApp',
+      'Call, WhatsApp and map directions in one tap',
+      'Local business structured data and link previews',
+    ],
+    image: 'hk-wedding-events.webp',
+    liveUrl: 'https://www.hkweddinge.in',
     githubUrl: '',
   },
   // {
@@ -387,6 +410,178 @@ export const whatIDo = [
   { label: 'Solve Real-World Problems', icon: LuPuzzle },
   { label: 'Keep Learning', icon: FiBookOpen },
 ];
+
+/*
+ * Services: listed at /services and on the Home page, each with its own page at /services/<slug>.
+ * `tech` names skills from `skillGroups` (their icons are shown); `projects` are product slugs
+ * shown as related work; `topic` pre-selects that topic on the Contact form.
+ */
+export const services = [
+  {
+    slug: 'web-app-development',
+    title: 'Web App Development',
+    icon: FiLayers,
+    summary: 'Full stack web applications, dashboards and SaaS products, from the first screen to deployment.',
+    description:
+      'When an idea needs more than a website — user accounts, data, dashboards, payments — I build it as a complete web application. React or Next.js on the front, Node.js and Express behind it, and a database that fits the data. HSRIF turns climate forecasts into a personal heat risk dashboard; Menuo lets restaurants run their menus as a subscription product.',
+    idealFor: 'Startups and businesses that need a custom tool, dashboard or SaaS product.',
+    deliverables: [
+      'Dashboards and admin panels',
+      'Sign-in, user accounts and profiles',
+      'REST APIs and database design',
+      'Charts, maps and real-time updates',
+      'Payments and subscriptions with Razorpay',
+      'Deployment and handover',
+    ],
+    tech: ['React', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL'],
+    projects: ['hsrif', 'menuo'],
+    topic: 'Web app',
+  },
+  {
+    slug: 'ecommerce-development',
+    title: 'E-Commerce Stores',
+    icon: FiShoppingBag,
+    summary: 'Online stores with catalogues, search, checkout and payments, plus an admin dashboard to run them.',
+    description:
+      'An online store has to be easy to browse, quick to check out and simple to manage. I build the whole flow: categories and search, wishlist and cart, a step-by-step checkout with Razorpay or cash on delivery, customer accounts and orders, and an admin dashboard for products, inventory, coupons and sales. BlueMart is a multi-category store built exactly this way.',
+    idealFor: 'Brands and sellers who want their own store instead of a marketplace listing.',
+    deliverables: [
+      'Product catalogue, categories and search',
+      'Wishlist, cart and multi-step checkout',
+      'Razorpay payments and cash on delivery',
+      'Customer accounts, addresses and orders',
+      'Admin dashboard for inventory and orders',
+      'Coupons, reviews and sales analytics',
+    ],
+    tech: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+    projects: ['bluemart'],
+    topic: 'E-commerce',
+  },
+  {
+    slug: 'business-websites',
+    title: 'Business Websites',
+    icon: FiMonitor,
+    summary: 'Fast, responsive websites that present your business clearly and turn visitors into enquiries.',
+    description:
+      'Your website is often the first thing a customer sees. I build sites that load quickly, read well on every screen and make it easy to get in touch: clear pages for what you offer, enquiry forms and a WhatsApp button, and the titles, descriptions and link previews that help people find and share you.',
+    idealFor: 'Companies, shops and professionals who need a modern site that works on every device.',
+    deliverables: [
+      'Responsive pages that load fast',
+      'Product and service pages',
+      'Enquiry forms and WhatsApp button',
+      'Search titles, descriptions and link previews',
+      'Gallery, blog or news sections',
+      'Launch on your own domain',
+    ],
+    tech: ['React', 'Next.js', 'Tailwind CSS', 'HTML5', 'CSS3'],
+    projects: ['hk-wedding-events'],
+    topic: 'Website',
+  },
+  {
+    slug: 'ui-development',
+    title: 'Frontend & UI Development',
+    icon: FiPenTool,
+    summary: 'Designs turned into accessible, pixel-careful React interfaces and reusable component libraries.',
+    description:
+      'Good interfaces are consistent, accessible and easy to extend. I turn Figma designs into React components that work with a keyboard and a screen reader, switch between light and dark themes, and re-brand through design tokens. Shelf UI, my open-source library of 50 accessible components, is the same approach packaged for anyone to use.',
+    idealFor: 'Teams with a design to build, or a product whose interface needs a consistent system.',
+    deliverables: [
+      'Figma designs built in React',
+      'Reusable component libraries',
+      'Light and dark themes with design tokens',
+      'Keyboard and screen reader support',
+      'Responsive layouts for every screen',
+      'Animations and micro-interactions',
+    ],
+    tech: ['React', 'Tailwind CSS', 'JavaScript', 'CSS3', 'Figma'],
+    projects: ['shelf-ui'],
+    topic: 'Freelance work',
+  },
+  {
+    slug: 'backend-apis',
+    title: 'Backend & APIs',
+    icon: FiServer,
+    summary: 'REST APIs, databases and server logic that keep your product fast, secure and reliable.',
+    description:
+      'Behind every app is the part users never see: the API, the database and the rules that hold them together. I design REST APIs in Node.js and Express or Python and Flask, model data in MongoDB, MySQL or PostgreSQL, and package services with Docker so they run the same everywhere.',
+    idealFor: 'Products that need a new API, a database redesign or a backend for an existing frontend.',
+    deliverables: [
+      'REST API design and development',
+      'Database modelling and queries',
+      'Authentication and access control',
+      'Third-party and payment integrations',
+      'API testing with Postman',
+      'Docker setup for deployment',
+    ],
+    tech: ['Node.js', 'Express.js', 'Python', 'Flask', 'MongoDB', 'MySQL', 'PostgreSQL', 'Docker'],
+    projects: [],
+    topic: 'Web app',
+  },
+];
+
+// How a project runs, shown on the Services pages.
+export const workProcess = [
+  {
+    title: 'Discover',
+    text: 'We talk through the idea, who it is for and what success looks like, and agree on the scope.',
+  },
+  {
+    title: 'Design',
+    text: 'I plan the structure and screens, in Figma when the project needs it, so you see it before it is built.',
+  },
+  {
+    title: 'Build',
+    text: 'I develop it in steps and share previews along the way, so your feedback shapes it early.',
+  },
+  {
+    title: 'Launch',
+    text: 'I deploy it, test it on real devices and hand over everything you need to run it.',
+  },
+];
+
+// Questions answered on the Services page.
+export const serviceFaqs = [
+  {
+    q: 'How do we get started?',
+    a: 'Tell me about your project through the contact form, email or WhatsApp: what you want to build, who it is for and any deadline. I will reply with questions and the next steps.',
+  },
+  {
+    q: 'How long does a project take?',
+    a: 'It depends on the scope: a business website is quicker than a full web app with accounts and payments. After our first conversation I will share a timeline for your project.',
+  },
+  {
+    q: 'Which technologies do you use?',
+    a: 'Mostly React, Next.js and Tailwind CSS on the frontend; Node.js, Express or Python and Flask on the backend; and MongoDB, MySQL or PostgreSQL for data. The choice depends on what the project needs.',
+  },
+  {
+    q: 'Can you work on an existing project?',
+    a: 'Yes. I can fix bugs, add features or redesign parts of an existing website or web app.',
+  },
+  {
+    q: 'What do you need from me?',
+    a: 'A short description of the idea, any designs, content or examples you like, and access to existing code or hosting if there is any.',
+  },
+];
+
+/*
+ * The "Offer available now" pop-up: it opens a moment after the site loads (on every load, not
+ * when moving between pages), and once closed a small "Offer" button stays at the bottom left
+ * to bring it back. Set `active: false` to switch it off.
+ * `points` adds a checklist (e.g. ['Free domain for a year', '20% off']); `endsAt` adds a live
+ * countdown and hides the offer once it has passed (e.g. '2027-01-31T23:59:59+05:30'); leave
+ * either empty to leave it out. `whatsappText` is the message the "Claim" button starts.
+ */
+export const offer = {
+  active: true,
+  badge: 'Offer available now',
+  title: 'Special offer on',
+  highlight: 'new projects',
+  text: 'Planning a website, an online store or a web app? Start it now at a special price. Message me on WhatsApp and I will share the details.',
+  points: [],
+  endsAt: '',
+  note: 'Limited period offer.',
+  whatsappText: 'Hi Chandra, I saw the offer on your portfolio and would like to know more.',
+};
 
 // Add your profile URLs — an icon with an empty `href` still shows, but isn't a link until you fill it in.
 export const socials = [

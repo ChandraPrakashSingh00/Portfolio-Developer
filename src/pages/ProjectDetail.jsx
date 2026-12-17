@@ -17,15 +17,15 @@ function ProjectPager({ index }) {
     'mt-1 block font-display text-[1.5rem] leading-tight font-bold tracking-[-0.02em] transition-colors group-hover:text-accent';
 
   return (
-    <nav aria-label="More projects" className="reveal-scroll mt-16 grid gap-5 sm:grid-cols-2 md:mt-24">
-      <Link viewTransition to={`/projects/${prev.slug}`} className={card}>
+    <nav aria-label="More products" className="reveal-scroll mt-16 grid gap-5 sm:grid-cols-2 md:mt-24">
+      <Link viewTransition to={`/products/${prev.slug}`} className={card}>
         <FiArrowLeft aria-hidden="true" className="shrink-0 text-[22px] text-accent" />
         <span>
           <span className="text-[15px] text-muted">Previous</span>
           <span className={title}>{prev.title}</span>
         </span>
       </Link>
-      <Link viewTransition to={`/projects/${next.slug}`} className={`${card} justify-end text-right`}>
+      <Link viewTransition to={`/products/${next.slug}`} className={`${card} justify-end text-right`}>
         <span>
           <span className="text-[15px] text-muted">Next</span>
           <span className={title}>{next.title}</span>
@@ -40,7 +40,7 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
-  usePageTitle(project?.title ?? 'Project not found', project?.description);
+  usePageTitle(project?.title ?? 'Product not found', project?.description);
 
   if (!project) return <NotFound />;
 
@@ -52,11 +52,11 @@ export default function ProjectDetail() {
       <article className="pt-8 pb-12 md:pt-12">
         <Link
           viewTransition
-          to="/projects"
+          to="/products"
           className="reveal group inline-flex items-center gap-2 text-[15px] font-semibold text-accent hover:text-accent-dark"
         >
           <FiArrowLeft aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5" /> Back to
-          Projects
+          Products
         </Link>
 
         <div className="reveal mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-6" style={{ '--d': 1 }}>
@@ -77,7 +77,7 @@ export default function ProjectDetail() {
             )}
             {!hasLive && !hasCode && (
               <Button to="/contact">
-                Discuss a Similar Project <FiArrowRight aria-hidden="true" />
+                Discuss a Similar Product <FiArrowRight aria-hidden="true" />
               </Button>
             )}
           </div>

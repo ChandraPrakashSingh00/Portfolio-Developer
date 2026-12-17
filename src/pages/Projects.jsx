@@ -4,20 +4,20 @@ import { projects } from '../data/portfolio';
 
 export default function Projects() {
   usePageTitle(
-    'Projects',
-    'Featured projects by Chandra Prakash Singh — HSRIF, a heat stress risk forecast for Delhi; BlueMart, a multi-category e-commerce platform; Shelf UI, an open-source React component library; Menuo, digital menus for restaurants; and the Alfacure Lifescience website.',
+    'Products',
+    'Featured products by Chandra Prakash Singh — HSRIF, a heat stress risk forecast for Delhi; BlueMart, a multi-category e-commerce platform; Shelf UI, an open-source React component library; Menuo, digital menus for restaurants; and H.K Wedding Events, a wedding decoration and catering website.',
   );
 
   return (
     <Container>
       <section className="pt-10 pb-12 md:pt-16">
-        <PageHeading className="reveal">Featured Projects</PageHeading>
+        <PageHeading className="reveal">Featured Products</PageHeading>
         <div
           className="reveal mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
           style={{ '--d': 1 }}
         >
           <p className="max-w-[52ch] text-[17px] leading-relaxed text-ink-soft">
-            Here are some of my recent projects. Each project is a step towards building better and more useful digital
+            Here are some of my recent products. Each product is a step towards building better and more useful digital
             solutions.
           </p>
           <SlashList items={['Ideas', 'Code', 'Impact']} className="font-display text-[1.35rem] font-bold" />

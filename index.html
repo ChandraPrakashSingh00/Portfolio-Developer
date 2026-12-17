@@ -32,6 +32,13 @@
     />
     <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
 
+    <!-- the intro (src/components/Preloader.jsx) plays on every page load, never with reduced motion -->
+    <script>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-loading');
+      }
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

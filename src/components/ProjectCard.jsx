@@ -11,13 +11,14 @@ export default function ProjectCard({ project, headingLevel: Heading = 'h3', cla
     <article
       className={`group flex flex-col overflow-hidden neon-card px-5 pt-5 transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-lift has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-offset-4 has-[.card-link:focus-visible]:outline-accent sm:px-8 sm:pt-8 ${className}`}
       style={style}
+      data-cursor="View"
     >
       <div className="flex items-start justify-between gap-5">
         <div>
           <Heading className="font-display text-[1.7rem] leading-tight font-bold tracking-[-0.025em] transition-colors duration-200 group-hover:text-accent sm:text-[2.1rem]">
             <Link
               viewTransition
-              to={`/projects/${project.slug}`}
+              to={`/products/${project.slug}`}
               className="card-link after:absolute after:inset-0 after:z-1 focus-visible:outline-none"
             >
               {project.title}

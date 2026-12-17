@@ -1,5 +1,7 @@
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Container({ className = '', children }) {
   return <div className={`mx-auto w-full max-w-336 px-5 md:px-10 ${className}`}>{children}</div>;
@@ -36,7 +38,7 @@ export function SlashList({ items, className = '', style }) {
   return (
     <p className={`flex flex-wrap items-center gap-x-[0.5em] gap-y-1 ${className}`} style={style}>
       {items.map((item, i) => (
-        <Fragment key={item}>
+        <Fragment key={`${i}-${item}`}>
           {i > 0 && <Slash />}
           <span>{item}</span>
         </Fragment>
@@ -56,28 +58,141 @@ const buttonVariants = {
   darkOutline: 'transition-colors duration-200 border border-night/60 text-night hover:border-night hover:bg-night/10 focus-visible:outline-night',
 };
 
-/** Renders a router Link (`to`), an anchor (`href`) or a button. */
+/**
+ * Renders a router Link (`to`), an anchor (`href`) or a button.
+ * `data-magnetic` lets the cursor tug it a few pixels toward itself (see Cursor).
+ */
 export function Button({ to, href, variant = 'solid', className = '', children, ...rest }) {
   const classes = `${buttonBase} ${buttonVariants[variant]} ${className}`;
   if (to) {
     return (
-      <Link viewTransition to={to} className={classes} {...rest}>
+      <Link viewTransition to={to} className={classes} data-magnetic {...rest}>
         {children}
       </Link>
     );
   }
   if (href) {
     return (
-      <a href={href} className={classes} {...externalProps(href)} {...rest}>
+      <a href={href} className={classes} data-magnetic {...externalProps(href)} {...rest}>
         {children}
       </a>
     );
   }
   return (
-    <button className={classes} {...rest}>
+    <button className={classes} data-magnetic {...rest}>
       {children}
     </button>
   );
+}
+
+/**
+ * A figure like "10+" or "100%" that counts up from zero the first time it scrolls into view.
+ * Screen readers get the final value straight away.
+ */
+export function CountUp({ value, className = '' }) {
+  const ref = useRef(null);
+  const parts = /^(\D*)(\d+)(.*)$/.exec(value);
+  const [shown, setShown] = useState(() => (parts && !prefersReducedMotion() ? `${parts[1]}0${parts[3]}` : value));
+
+  useEffect(() => {
+    const match = /^(\D*)(\d+)(.*)$/.exec(value);
+    if (!match || prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      setShown(value);
+      return undefined;
+    }
+    const [, before, digits, after] = match;
+    const target = Number(digits);
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / 1500);
+          const eased = t === 1 ? 1 : 1 - 2 ** (-10 * t);
+          setShown(`${before}${Math.round(target * eased)}${after}`);
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}
+
+const istFormat = (seconds) =>
+  new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    ...(seconds && { second: '2-digit' }),
+    hour12: true,
+  })
+    .format(new Date())
+    .toUpperCase();
+
+/** The current hour in India (0–23). */
+export function istHour() {
+  return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+}
+
+/** Current time in Greater Noida (IST); with `seconds` it ticks every second, otherwise every 30. */
+export function LocalTime({ seconds = false, className = 'font-semibold text-ink' }) {
+  const [time, setTime] = useState(() => istFormat(seconds));
+  useEffect(() => {
+    const id = setInterval(() => setTime(istFormat(seconds)), seconds ? 1000 : 30_000);
+    return () => clearInterval(id);
+  }, [seconds]);
+  return <time className={`tabular-nums ${className}`}>{time}</time>;
+}
+
+/**
+ * Writes how far an element has travelled through the viewport to its `--p` (0–1), with no
+ * re-render: 0 when its top reaches `start` (a share of the viewport height), 1 when its bottom
+ * reaches `end`. With reduced motion it's simply 1.
+ */
+export function useScrollProgress(ref, { start = 0.85, end = 0.4 } = {}) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (prefersReducedMotion()) {
+      el.style.setProperty('--p', '1');
+      return undefined;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = el.getBoundingClientRect();
+      const from = window.innerHeight * start;
+      const to = window.innerHeight * end;
+      const p = (from - box.top) / (box.height + from - to);
+      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [ref, start, end]);
 }
 
 /** True when a link has actually been filled in (not empty or a '#' placeholder). */
@@ -143,16 +258,23 @@ export function PageHeading({ children, className = '', style }) {
   );
 }
 
-/** Section heading with an optional link or note on the right. */
-export function SectionHeading({ id, children, aside, className = '' }) {
+/** Section heading with an optional small label above it ("01 / Products") and a link or note on the right. */
+export function SectionHeading({ id, children, aside, eyebrow, className = '' }) {
   return (
     <div className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-3 ${className}`}>
-      <h2
-        id={id}
-        className="font-display text-[clamp(1.85rem,3.6vw,2.9rem)] leading-[1.06] font-bold tracking-[-0.025em] text-ink"
-      >
-        {children}
-      </h2>
+      <div>
+        {eyebrow && (
+          <p className="mb-3 flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.2em] text-accent uppercase">
+            <Slash /> {eyebrow}
+          </p>
+        )}
+        <h2
+          id={id}
+          className="font-display text-[clamp(1.85rem,3.6vw,2.9rem)] leading-[1.06] font-bold tracking-[-0.025em] text-ink"
+        >
+          {children}
+        </h2>
+      </div>
       {aside}
     </div>
   );

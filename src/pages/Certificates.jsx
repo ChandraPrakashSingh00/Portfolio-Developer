@@ -79,6 +79,7 @@ function LeadCertificate({ cert, onOpen }) {
         onClick={onOpen}
         tabIndex={-1}
         aria-hidden="true"
+        data-cursor="Open"
         className="group relative block w-full cursor-pointer self-start overflow-hidden rounded-2xl"
       >
         <Thumb cert={cert} width={560} height={790} className="aspect-5/6 object-top" />
@@ -115,8 +116,8 @@ function LeadCertificate({ cert, onOpen }) {
             <FiMaximize2 aria-hidden="true" />
           </Button>
           {project && (
-            <Button to={`/projects/${project.slug}`} variant="outline">
-              See the {project.title} project
+            <Button to={`/products/${project.slug}`} variant="outline">
+              See the {project.title} product
               <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
             </Button>
           )}
@@ -129,7 +130,7 @@ function LeadCertificate({ cert, onOpen }) {
 /** A certificate card; the title button is stretched over the whole card, so any of it opens the viewer. */
 function CertificateCard({ cert, onOpen }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden neon-card transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-lift has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent">
+    <article data-cursor="Open" className="group relative flex h-full flex-col overflow-hidden neon-card transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-lift has-[button:focus-visible]:outline-2 has-[button:focus-visible]:outline-offset-4 has-[button:focus-visible]:outline-accent">
       <div className="relative overflow-hidden border-b border-rule">
         <Thumb
           cert={cert}

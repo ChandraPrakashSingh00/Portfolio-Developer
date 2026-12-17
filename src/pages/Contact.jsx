@@ -1,14 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { FiArrowRight, FiCheck, FiCopy, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
-import { Button, Container, EmailText, PageHeading, SocialIcons, externalProps, usePageTitle } from '../components/ui';
+import {
+  Button,
+  Container,
+  EmailText,
+  LocalTime,
+  PageHeading,
+  SocialIcons,
+  externalProps,
+  usePageTitle,
+} from '../components/ui';
 import { experience, profile, socials } from '../data/portfolio';
 
-// Optional Formspree endpoint (set VITE_FORM_ENDPOINT in .env). Without it the
-// form falls back to opening the visitor's email app with the message filled in.
-const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT?.trim();
-
-// wa.me needs the number as digits only (country code included, no "+" or spaces)
+// wa.me needs the number as digits only (country code included, no "+" or spaces).
+// The contact form sends to this number too: profile.whatsapp in portfolio.js.
 const whatsappUrl = `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`;
 const telUrl = `tel:${profile.phone.replace(/\s/g, '')}`;
 const isFreelancing = experience.some((job) => job.current && job.type === 'Freelance');
@@ -29,8 +36,7 @@ function validate({ name, email, message }) {
 
 const statusMessages = {
   sent: 'Thank you! Your message has been sent. I will get back to you soon.',
-  mailto: 'Your email app should open with the message ready to send. If it doesn’t, copy my address and paste your message into any email.',
-  error: `Sorry, something went wrong. Please try again or email me at ${profile.email}.`,
+  whatsapp: 'WhatsApp is opening with your message ready. Just tap Send and it comes straight to me.',
 };
 
 /** Copies the email address; falls back to a prompt where the clipboard API is blocked. */
@@ -46,20 +52,6 @@ function useCopyEmail() {
     }
   };
   return [copied, copy];
-}
-
-/** Current time in Greater Noida (IST), refreshed every 30 seconds. */
-function LocalTime() {
-  const format = () =>
-    new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true })
-      .format(new Date())
-      .toUpperCase();
-  const [time, setTime] = useState(format);
-  useEffect(() => {
-    const id = setInterval(() => setTime(format()), 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return <time className="font-semibold text-ink tabular-nums">{time}</time>;
 }
 
 function Field({ id, label, error, children, className = '' }) {
@@ -112,9 +104,15 @@ export default function Contact() {
     'Contact',
     'Get in touch with Chandra Prakash Singh for freelance projects, collaborations or opportunities. Email, phone and WhatsApp details.',
   );
-  const [form, setForm] = useState(emptyForm);
+  // a service page links here with ?topic=… so its topic is already picked
+  const [searchParams] = useSearchParams();
+  const [form, setForm] = useState(() => {
+    const topic = searchParams.get('topic');
+    return { ...emptyForm, topic: topics.includes(topic) ? topic : '' };
+  });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | mailto | error
+  const [status, setStatus] = useState('idle'); // idle | whatsapp | sent
+  const [chatUrl, setChatUrl] = useState(whatsappUrl);
   const [honeypot, setHoneypot] = useState('');
   const [copied, copyEmail] = useCopyEmail();
 
@@ -122,10 +120,10 @@ export default function Contact() {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
     if (errors[name]) setErrors((errs) => ({ ...errs, [name]: undefined }));
-    if (status !== 'idle' && status !== 'sending') setStatus('idle');
+    if (status !== 'idle') setStatus('idle');
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const found = validate(form);
     setErrors(found);
@@ -141,45 +139,32 @@ export default function Contact() {
       return;
     }
 
-    const payload = {
-      name: form.name.trim(),
-      email: form.email.trim(),
-      topic: form.topic,
-      message: form.message.trim(),
-    };
-    const subject = `${payload.topic ? `[${payload.topic}] ` : ''}Portfolio enquiry from ${payload.name}`;
-
-    if (!FORM_ENDPOINT) {
-      const body = `${payload.message}\n\n— ${payload.name} (${payload.email})`;
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      // keep what they typed: if no mail app is set up, nothing opens and the message must not vanish
-      setStatus('mailto');
-      return;
-    }
-
-    setStatus('sending');
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...payload, _subject: subject, _replyto: payload.email }),
-      });
-      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-      setStatus('sent');
-      setForm(emptyForm);
-    } catch {
-      setStatus('error');
-    }
+    // the message opens in WhatsApp, addressed to me and ready to send
+    const text = [
+      `Hi ${profile.name.split(' ')[0]}, I'm writing from your portfolio.`,
+      '',
+      `*Name:* ${form.name.trim()}`,
+      `*Email:* ${form.email.trim()}`,
+      ...(form.topic ? [`*Topic:* ${form.topic}`] : []),
+      '',
+      '*Message:*',
+      form.message.trim(),
+    ].join('\n');
+    const url = `${whatsappUrl}?text=${encodeURIComponent(text)}`;
+    setChatUrl(url);
+    // a new tab keeps this page open; if the browser blocks it, go there in this tab instead
+    const tab = window.open(url, '_blank');
+    if (tab) tab.opener = null;
+    else window.location.href = url;
+    // keep what they typed: if WhatsApp doesn't open, the message must not vanish
+    setStatus('whatsapp');
   };
-
-  const sending = status === 'sending';
 
   const fieldProps = (name) => ({
     id: name,
     name,
     value: form[name],
     onChange: update,
-    disabled: sending,
     'aria-required': true,
     'aria-invalid': Boolean(errors[name]),
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
@@ -248,7 +233,6 @@ export default function Contact() {
           className="reveal relative self-start neon-card p-5 sm:p-8 lg:p-10"
           style={{ '--d': 2 }}
           aria-labelledby="write-to-me"
-          aria-busy={sending}
         >
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="write-to-me" className="font-display text-[clamp(1.5rem,2.4vw,1.9rem)] font-bold tracking-[-0.025em]">
@@ -277,7 +261,6 @@ export default function Contact() {
                       value={topic}
                       checked={form.topic === topic}
                       onChange={update}
-                      disabled={sending}
                       className="sr-only"
                     />
                     {topic}
@@ -326,45 +309,30 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[30ch] text-[14px] text-muted">
-                {FORM_ENDPOINT
-                  ? 'Your message comes straight to my inbox.'
-                  : 'Sending opens your email app with the message ready.'}
+              <p className="max-w-[32ch] text-[14px] text-muted">
+                Your message opens in WhatsApp, addressed to me at {profile.whatsapp}. Just tap Send.
               </p>
-              <Button type="submit" disabled={sending} className="shrink-0 disabled:cursor-wait">
-                {sending ? (
-                  <>
-                    <span
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-night/40 border-t-night"
-                    />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    Send message
-                    <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-                  </>
-                )}
+              <Button type="submit" className="shrink-0">
+                <FaWhatsapp aria-hidden="true" className="text-[18px]" />
+                Send on WhatsApp
+                <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </Button>
             </div>
 
             <div
               role="status"
               aria-live="polite"
-              className={`${statusMessages[status] ? '' : 'sr-only'} ${
-                status === 'error' ? 'border-danger text-danger' : 'border-line text-ink'
-              } rounded-xl border bg-paper px-4 py-3 text-[15px]`}
+              className={`${statusMessages[status] ? '' : 'sr-only'} rounded-xl border border-line bg-paper px-4 py-3 text-[15px] text-ink`}
             >
               {statusMessages[status] ?? ''}
-              {(status === 'mailto' || status === 'error') && (
-                <button
-                  type="button"
-                  onClick={copyEmail}
+              {status === 'whatsapp' && (
+                <a
+                  href={chatUrl}
+                  {...externalProps(chatUrl)}
                   className="mt-2 flex items-center gap-1.5 font-semibold text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                 >
-                  {copied ? 'Copied!' : `Copy ${profile.email}`}
-                </button>
+                  <FaWhatsapp aria-hidden="true" className="text-accent" /> Didn&apos;t open? Open WhatsApp
+                </a>
               )}
             </div>
           </div>

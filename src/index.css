@@ -211,15 +211,105 @@
   animation-delay: calc(var(--d, 0) * 90ms);
 }
 
-/* tech strip (Home): the track holds the list twice, so -50% loops seamlessly */
+/*
+ * Portraits (Home, About): every few seconds a lime scan line runs down the photo, trailing a
+ * faint grid. The box is as tall as the photo and slides from above it to rest on it, so its
+ * bottom edge (the line) travels from the top of the photo to the foot, then fades.
+ */
+@keyframes portrait-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  38%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.portrait-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: portrait-scan 7.5s cubic-bezier(0.5, 0, 0.3, 1) 1.2s infinite both;
+}
+
+.portrait-scan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom, transparent 40%, rgb(184 255 0 / 0.16)),
+    repeating-linear-gradient(to right, rgb(184 255 0 / 0.13) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(to bottom, rgb(184 255 0 / 0.13) 0 1px, transparent 1px 28px);
+  mask-image: linear-gradient(to bottom, transparent 55%, #000);
+}
+
+.portrait-scan::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: #eaffb5;
+  box-shadow:
+    0 0 12px 2px var(--color-neon),
+    0 0 42px 8px rgb(184 255 0 / 0.4);
+}
+
+/* cards resting on the hero portrait bob gently */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+/* tech tapes (Home): each track holds the list twice, so -50% loops seamlessly */
 @keyframes ticker {
   to {
     transform: translateX(-50%);
   }
 }
 
+@keyframes ticker-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 .ticker-track {
   animation: ticker 52s linear infinite;
+}
+
+.ticker-reverse {
+  animation-name: ticker-reverse;
+  animation-duration: 64s;
+}
+
+/* the outlined words on the tape behind */
+.ghost-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(184 255 0 / 0.45);
 }
 
 .ticker-track:hover,
@@ -249,12 +339,271 @@
   animation-delay: calc(var(--d, 0) * 80ms);
 }
 
+/*
+ * First visit: the intro (Preloader) is up. index.html adds `is-loading` before the first paint;
+ * the page's entrance animations wait for the curtain to lift.
+ */
+html.is-loading .reveal,
+html.is-loading .slash-in {
+  animation-play-state: paused;
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+}
+
+/* the curtain lifts, its foot leaning like the brand slash (21.26vw = tan 12° across the screen) */
+@keyframes curtain-up {
+  from {
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    transform: translateY(-100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 21.26vw), 0 100%);
+  }
+}
+
+.intro-curtain.is-leaving {
+  animation: curtain-up 0.85s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.intro-curtain-lime.is-leaving {
+  animation-delay: 0.14s;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes intro-slash {
+  from {
+    scale: 1 0;
+  }
+}
+
+.intro-mark > span:not(.intro-slash) {
+  display: inline-block;
+  animation: intro-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.intro-mark > span:last-child {
+  animation-delay: 0.12s;
+}
+
+.intro-slash {
+  animation: intro-slash 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+.intro-name {
+  animation: intro-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+
+/* the ring that trails the mouse (see Cursor) */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor-ring[data-shown] {
+  opacity: 1;
+}
+
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border: 1.5px solid rgb(184 255 0 / 0.7);
+  border-radius: 999px;
+  transition:
+    width 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+    background-color 0.3s,
+    border-color 0.3s,
+    opacity 0.3s,
+    scale 0.15s;
+}
+
+.cursor-ring[data-state='link']::before {
+  width: 58px;
+  height: 58px;
+  border-color: var(--color-neon);
+  background-color: rgb(184 255 0 / 0.1);
+}
+
+.cursor-ring[data-state='text']::before {
+  width: 12px;
+  height: 12px;
+  opacity: 0.5;
+}
+
+.cursor-ring[data-state='label']::before {
+  width: 96px;
+  height: 96px;
+  border-color: var(--color-neon);
+  background-color: var(--color-neon);
+  box-shadow: 0 0 40px -8px var(--color-neon);
+}
+
+.cursor-ring[data-on-lime]:not([data-state='label'])::before {
+  border-color: var(--color-night);
+  background-color: rgb(8 8 8 / 0.08);
+}
+
+.cursor-ring[data-down]::before {
+  scale: 0.82;
+}
+
+.cursor-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-night);
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.2s,
+    scale 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.cursor-ring[data-state='label'] .cursor-label {
+  opacity: 1;
+  scale: 1;
+}
+
+/* buttons the cursor tugs on: the shift eases, alongside each variant's own transitions */
+[data-magnetic] {
+  transition-property: background-position, background-color, border-color, color, box-shadow, translate;
+  transition-duration: 0.4s, 0.2s, 0.2s, 0.2s, 0.2s, 0.35s;
+  transition-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* hero headline: letters mid-decode */
+.decode-glyph {
+  color: var(--color-ink-soft);
+  opacity: 0.75;
+}
+
+/* local-time globe (Home): each meridian sweeps from one edge to the other */
+@keyframes meridian {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: -1 1;
+  }
+}
+
+.globe-meridian {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meridian 10s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes ping-dot {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 3;
+    opacity: 0;
+  }
+}
+
+.globe-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-dot 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* "What I Do" rows (Home): lime floods up through the row */
+.service-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-neon);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.service-row:hover .service-fill,
+.service-row:focus-visible .service-fill {
+  transform: scaleY(1);
+}
+
+/* footer wordmark: the outline traces itself in once, then fills lime under the pointer */
+.footer-wordmark text {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 116;
+  font-weight: 800;
+  fill: transparent;
+  stroke: rgb(184 255 0 / 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  transition: fill 0.6s;
+}
+
+.footer-wordmark[data-visible] text {
+  animation: trace 3s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+.footer-wordmark:hover text {
+  fill: var(--color-neon);
+}
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* About quote: words light up in turn as --p (scroll progress) runs from 0 to 1 */
+.quote-word {
+  opacity: clamp(0.14, calc(var(--p, 1) * (var(--n) + 3) - var(--i)), 1);
+  transition: opacity 0.2s linear;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .reveal-scroll[data-visible],
   .slash-in,
-  .ticker-track {
+  .ticker-track,
+  .float-y,
+  .globe-meridian,
+  .globe-ping {
     animation: none;
+  }
+  .footer-wordmark text {
+    stroke-dashoffset: 0;
+  }
+  .footer-wordmark[data-visible] text {
+    animation: none;
+  }
+  .service-fill {
+    transition: none;
+  }
+  .portrait-scan {
+    display: none;
   }
   .reveal-scroll {
     opacity: 1;
@@ -270,5 +619,148 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* process steps (Services pages): each number fills lime once the line's fill (--p) reaches it */
+.process-dot {
+  --on: clamp(0, calc((var(--p, 1) * 4.2 - var(--i, 0)) * 5), 1);
+  background-color: color-mix(in oklab, var(--color-neon) calc(var(--on) * 100%), var(--color-paper));
+  color: color-mix(in oklab, var(--color-night) calc(var(--on) * 100%), var(--color-neon));
+  box-shadow: 0 0 calc(var(--on) * 26px) -6px var(--color-neon);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* FAQ (Services): the answer slides open where the browser can animate <details> */
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+    content-visibility 0.35s allow-discrete;
+}
+
+.faq[open]::details-content {
+  block-size: auto;
+}
+
+/* lets the height above animate to `auto`; inherited by the answer */
+.faq {
+  interpolate-size: allow-keywords;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content {
+    transition: none;
+  }
+}
+
+/* "Offer available now" pop-up (OfferPopup): rises in over a dimmed, blurred page */
+.offer-dialog {
+  width: 100%;
+  max-width: min(35rem, calc(100vw - 2.5rem));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.offer-dialog::backdrop {
+  background: rgb(8 8 8 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.offer-dialog[open] {
+  animation: offer-in 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+
+.offer-dialog[open]::backdrop {
+  animation: offer-fade 0.4s ease-out both;
+}
+
+.offer-dialog.is-closing {
+  animation: offer-out 0.26s ease-in both;
+}
+
+.offer-dialog.is-closing::backdrop {
+  animation: offer-fade 0.26s ease-in reverse both;
+}
+
+@keyframes offer-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+}
+
+@keyframes offer-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@keyframes offer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.offer-seal {
+  animation: offer-spin 16s linear infinite;
+}
+
+@keyframes offer-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.offer-pill {
+  animation: offer-pill-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+
+@keyframes offer-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+}
+
+/* the page stays put behind the pop-up, and the cursor ring doesn't hover under the blur */
+:root:has(.offer-dialog[open]) {
+  overflow: hidden;
+}
+
+:root:has(.offer-dialog[open]) .cursor-ring {
+  opacity: 0;
+}
+
+/* short screens (a phone on its side): the card scrolls instead of running off the screen */
+@media (max-height: 640px) {
+  .offer-dialog {
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .offer-seal-wrap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-dialog[open],
+  .offer-dialog[open]::backdrop,
+  .offer-dialog.is-closing,
+  .offer-dialog.is-closing::backdrop,
+  .offer-seal,
+  .offer-pill {
+    animation: none;
   }
 }

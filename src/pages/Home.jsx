@@ -1,16 +1,23 @@
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiMail } from 'react-icons/fi';
-import { Button, Container, SectionHeading, Slash, usePageTitle } from '../components/ui';
+import { FiArrowRight } from 'react-icons/fi';
+import { Button, Container, SectionHeading, usePageTitle } from '../components/ui';
 import ProjectCard from '../components/ProjectCard';
 import Ticker from '../components/Ticker';
 import HeroPortrait from '../components/HeroPortrait';
 import Achievements from '../components/Achievements';
-import { experience, profile, projects, stats } from '../data/portfolio';
+import AtAGlance from '../components/AtAGlance';
+import ServiceRows from '../components/ServiceRows';
+import { CtaPanel } from '../components/serviceUi';
+import DecodeWord from '../components/DecodeWord';
+import { experience, profile, projects } from '../data/portfolio';
 
 // Wide and narrow cards trade places from row to row.
 const cardSpans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
 
 const isFreelancing = experience.some((job) => job.current && job.type === 'Freelance');
+
+// the last word of the headline decodes from one to the next
+const headlineWords = ['Experiences.', 'Products.', 'Solutions.', 'Platforms.'];
 
 export default function Home() {
   usePageTitle();
@@ -26,7 +33,10 @@ export default function Home() {
               className="reveal mt-4 font-display text-[clamp(2.5rem,5.5vw,5.1rem)] leading-none font-bold tracking-[-0.035em]"
               style={{ '--d': 1 }}
             >
-              Software Engineer Building <span className="text-accent">Digital Experiences.</span>
+              Software Engineer Building{' '}
+              <span className="text-accent">
+                Digital <DecodeWord words={headlineWords} />
+              </span>
             </h1>
 
             <p
@@ -38,8 +48,8 @@ export default function Home() {
             </p>
 
             <div className="reveal mt-9 flex flex-wrap gap-3" style={{ '--d': 3 }}>
-              <Button to="/projects" className="shadow-neon">
-                View My Projects
+              <Button to="/products" className="shadow-neon">
+                View My Products
                 <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </Button>
               <Button to="/contact" variant="outline">
@@ -58,22 +68,7 @@ export default function Home() {
           <HeroPortrait name={profile.name} className="mx-auto max-w-146 lg:mr-0" />
         </section>
 
-        <dl className="reveal grid grid-cols-2 gap-y-8 pb-14 md:grid-cols-4 lg:pb-16" style={{ '--d': 4 }}>
-          {stats.map((stat, i) => (
-            <div key={stat.label} className="flex items-center gap-5 lg:gap-7">
-              {/* the leaning divider between neighbours; phones show two per row */}
-              {i > 0 && (
-                <Slash className={`text-[56px] bg-neon/35 w-[3px]! ${i % 2 === 0 ? 'max-md:hidden' : ''}`} />
-              )}
-              <div className="flex flex-col-reverse">
-                <dt className="mt-1 text-[15px] text-ink-soft">{stat.label}</dt>
-                <dd className="font-display text-[2.6rem] leading-none font-bold tracking-[-0.03em] lg:text-[3rem]">
-                  {stat.value}
-                </dd>
-              </div>
-            </div>
-          ))}
-        </dl>
+        <AtAGlance />
       </Container>
 
       <Ticker />
@@ -82,19 +77,20 @@ export default function Home() {
         <section className="pt-16 md:pt-24" aria-labelledby="selected-work">
           <SectionHeading
             id="selected-work"
+            eyebrow="01 / Work"
             className="reveal-scroll"
             aside={
               <Link
                 viewTransition
-                to="/projects"
+                to="/products"
                 className="group inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-accent hover:text-accent-dark"
               >
-                View all {projects.length} projects
+                View all {projects.length} products
                 <FiArrowRight className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             }
           >
-            Featured Projects
+            Featured Products
           </SectionHeading>
 
           <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
@@ -109,41 +105,11 @@ export default function Home() {
           </div>
         </section>
 
+        <ServiceRows />
+
         <Achievements />
 
-        <section
-          className="reveal-scroll relative overflow-hidden rounded-panel bg-neon px-6 py-12 text-night sm:px-10 md:px-14 md:py-20"
-          aria-labelledby="cta-heading"
-        >
-          {/* oversized slashes cut into the panel's right edge */}
-          <div aria-hidden="true" className="absolute -inset-y-6 right-[4%] hidden gap-6 lg:flex">
-            <span className="w-28 -skew-x-12 rounded-[28px] bg-night/10" />
-            <span className="w-14 -skew-x-12 rounded-[28px] bg-night/10" />
-            <span className="w-6 -skew-x-12 rounded-full bg-night/10" />
-          </div>
-
-          <div className="relative max-w-3xl">
-            <h2
-              id="cta-heading"
-              className="font-display text-[clamp(2rem,5vw,3.9rem)] leading-[1.02] font-bold tracking-[-0.035em]"
-            >
-              Have a project in mind? Let&apos;s build it together.
-            </h2>
-            <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed font-medium">
-              Whether it&apos;s a new product, a website for your business or an opportunity to collaborate, I&apos;d love
-              to hear about it.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button to="/contact" variant="dark">
-                Let&apos;s Talk
-                <FiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-              </Button>
-              <Button href={`mailto:${profile.email}`} variant="darkOutline">
-                <FiMail aria-hidden="true" /> Email Me
-              </Button>
-            </div>
-          </div>
-        </section>
+        <CtaPanel />
       </Container>
     </>
   );

@@ -10,6 +10,20 @@ function scrollToTop() {
   document.getElementById('main')?.focus({ preventScroll: true });
 }
 
+/** The first name drawn across the full width of the footer: its outline traces itself in, then fills lime on hover. */
+function Wordmark() {
+  const first = profile.name.split(' ')[0].toUpperCase();
+  return (
+    <div aria-hidden="true" className="footer-wordmark reveal-scroll mt-12 select-none md:mt-16">
+      <svg viewBox="0 0 1000 184" className="block w-full overflow-visible">
+        <text x="2" y="178" textLength="996" lengthAdjust="spacingAndGlyphs" fontSize="240">
+          {first}
+        </text>
+      </svg>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="mt-12 border-t border-rule md:mt-20">
@@ -78,6 +92,8 @@ export default function Footer() {
             <FiArrowUp className="transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
           </button>
         </div>
+
+        <Wordmark />
       </Container>
     </footer>
   );

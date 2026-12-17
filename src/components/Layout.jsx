@@ -3,12 +3,17 @@ import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react
 import Navbar from './Navbar';
 import Footer from './Footer';
 import NeuralField from './NeuralField';
+import Preloader from './Preloader';
+import Cursor from './Cursor';
+import OfferPopup from './OfferPopup';
 import { SlashField } from './ui';
 
 /** Marks `.reveal-scroll` blocks as visible the first time they enter the viewport. */
 function useRevealOnScroll(pathname) {
   useEffect(() => {
-    const targets = document.querySelectorAll('#main .reveal-scroll:not([data-visible])');
+    const targets = document.querySelectorAll(
+      '#main .reveal-scroll:not([data-visible]), footer .reveal-scroll:not([data-visible])',
+    );
     if (!('IntersectionObserver' in window)) {
       targets.forEach((el) => el.setAttribute('data-visible', ''));
       return undefined;
@@ -100,6 +105,9 @@ export default function Layout() {
       <Footer />
       {/* new pages start at the top; Back/Forward return to where you were */}
       <ScrollRestoration getKey={scrollKey} />
+      <Cursor />
+      <Preloader />
+      <OfferPopup />
     </div>
   );
 }

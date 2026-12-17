@@ -4,9 +4,9 @@ import { Button, SlashList, hasUrl } from './ui';
 import { ProjectLinks } from './projectUi';
 import ProjectPreview from './ProjectPreview';
 
-/** A full-width panel for the Projects page: the write-up beside a screenshot that runs off its edge. */
+/** A full-width panel for the Products page: the write-up beside a screenshot that runs off its edge. */
 export default function ProjectPanel({ project, className = '' }) {
-  const detailPath = `/projects/${project.slug}`;
+  const detailPath = `/products/${project.slug}`;
 
   return (
     <article
@@ -51,6 +51,7 @@ export default function ProjectPanel({ project, className = '' }) {
         to={detailPath}
         tabIndex={-1}
         aria-hidden="true"
+        data-cursor="View"
         className="order-1 block overflow-hidden max-lg:border-b max-lg:border-rule lg:order-2 lg:pt-11"
       >
         <ProjectPreview

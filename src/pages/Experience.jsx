@@ -1,5 +1,6 @@
+import { useRef } from 'react';
 import { FiCheck } from 'react-icons/fi';
-import { Container, PageHeading, usePageTitle } from '../components/ui';
+import { Container, PageHeading, usePageTitle, useScrollProgress } from '../components/ui';
 import { experience, whatIDo } from '../data/portfolio';
 
 /** One stop on the timeline; a slash marks it, filled in for the current role. */
@@ -44,6 +45,8 @@ export default function Experience() {
     'Experience',
     'The journey of Chandra Prakash Singh — an internship at DIGI GROUP, a year as a full stack developer at Tirahuttech, a project with IIT Roorkee and freelance client work.',
   );
+  const timelineRef = useRef(null);
+  useScrollProgress(timelineRef, { start: 0.7, end: 0.55 });
 
   return (
     <Container>
@@ -75,7 +78,13 @@ export default function Experience() {
           </p>
         </div>
 
-        <ol className="lg:pt-3">
+        <ol ref={timelineRef} className="relative lg:pt-3">
+          {/* lime fills the timeline as you read down it */}
+          <span
+            aria-hidden="true"
+            className="absolute top-1 bottom-0 left-[9px] w-0.5 -translate-x-1/4 origin-top rounded-full bg-neon shadow-[0_0_14px_var(--color-neon)] md:left-[13px] lg:top-4"
+            style={{ scale: '1 var(--p, 1)' }}
+          />
           {experience.map((job, i) => (
             <TimelineItem key={job.company} job={job} index={i} last={i === experience.length - 1} />
           ))}

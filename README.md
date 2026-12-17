@@ -19,7 +19,9 @@ Almost everything lives in [`src/data/portfolio.js`](src/data/portfolio.js):
 | --- | --- |
 | Name, email, phone, location, education | `profile` |
 | Home page stats | `stats` |
-| Projects (text, tech stack, features, links) | `projects` |
+| Products (text, tech stack, features, links) | `projects` |
+| Services (one page each at `/services/<slug>`) | `services` |
+| "From Idea to Launch" steps and the Services FAQ | `workProcess`, `serviceFaqs` |
 | Skills and icons | `skillGroups` |
 | Experience timeline | `experience` |
 | Social links | `socials` |
@@ -29,7 +31,11 @@ Almost everything lives in [`src/data/portfolio.js`](src/data/portfolio.js):
 - **Photos:** replace `src/assets/hero-portrait.webp` (1023×1364) and `src/assets/about-photo.webp` (800×1000). Keep similar proportions, and update the `width`/`height` attributes in `HeroPortrait.jsx` / `About.jsx` if they change.
 - **Colours and fonts:** the site is dark only. All colour and font tokens live in the `@theme` block of `src/index.css`. Headings use the expanded width of the same font (Archivo) as the text.
 - **The slash:** the lime slash from the `</>` logo is the one recurring shape. `Slash` and `SlashList` in `src/components/ui.jsx` draw it; `HeroPortrait.jsx` uses it to frame the photo, `SlashField` draws it behind inner-page headings, and the page-change animation (`::view-transition` in `src/index.css`) sweeps it across the screen.
-- **Background animation:** `NeuralField.jsx` draws the neural network behind every page. The `neon(…)` values in `draw` set how bright it is, `EDGE_MS` how fast signals travel. It starts below the navbar (`.neural-field` in `src/index.css`) and stands still for visitors who prefer reduced motion.
+- **Background animation:** `NeuralField.jsx` draws the turning 3D neural network behind every page. The `lime(…)` values in `draw` set how bright it is, `SIGNAL_SPEED` how fast signals travel and `SPIN` how fast it turns. It starts below the navbar (`.neural-field` in `src/index.css`) and stands still for visitors who prefer reduced motion.
+- **Contact form:** sending it opens WhatsApp with the visitor's name, email, topic and message ready to send to `profile.whatsapp` (country code included). Change that number to receive the messages elsewhere.
+- **Services:** each entry in `services` lists its `deliverables`, the skills in `tech` (names from `skillGroups`, shown with their icons), related products in `projects` (product slugs) and the Contact form `topic` its "Start a project" button picks.
+- **Offer pop-up:** the "Offer available now" pop-up (`OfferPopup.jsx`) takes its text from `offer` in `src/data/portfolio.js`. It opens a moment after every page load (after the intro), and once closed a small "Offer" button at the bottom left brings it back. Fill `points` for a checklist and `endsAt` for a countdown (the offer hides itself after that date); `active: false` turns it off. "Claim on WhatsApp" opens a chat to `profile.whatsapp` with `whatsappText` filled in.
+- **Intro and cursor:** the intro (`Preloader.jsx`) plays on every page load and reload, not when moving between pages; `index.html` decides whether to show it. The trailing cursor ring is `Cursor.jsx`; give any element `data-cursor="Word"` to show that word over it. Both are skipped for touch screens or reduced motion.
 - **Share image:** `public/og-image.jpg` (1200×630) is the preview shown when the site is shared. It repeats the Home headline and photo, so redo it if either changes.
 
 ## Configuration (`.env`)
@@ -37,7 +43,6 @@ Almost everything lives in [`src/data/portfolio.js`](src/data/portfolio.js):
 | Variable | Purpose |
 | --- | --- |
 | `VITE_SITE_URL` | Your live URL, e.g. `https://yourname.dev`. Makes link previews work on WhatsApp, LinkedIn and X. |
-| `VITE_FORM_ENDPOINT` | Optional [Formspree](https://formspree.io) endpoint. With it, the contact form delivers messages straight to your inbox. Without it, the form opens the visitor's email app. |
 
 ## Deploying
 

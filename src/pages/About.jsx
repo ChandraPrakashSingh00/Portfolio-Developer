@@ -1,10 +1,12 @@
+import { useRef } from 'react';
 import { FiArrowRight, FiBriefcase, FiGlobe, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { LuGraduationCap } from 'react-icons/lu';
-import { Button, Container, EmailText, PageHeading, usePageTitle } from '../components/ui';
+import { Button, Container, EmailText, PageHeading, usePageTitle, useScrollProgress } from '../components/ui';
 import { experience, profile } from '../data/portfolio';
 import aboutPhoto from '../assets/about-photo.webp';
 
 const currentRole = experience.find((job) => job.current);
+const isFreelancing = currentRole?.type === 'Freelance';
 
 const facts = [
   currentRole && { label: 'Currently', value: currentRole.role, icon: FiBriefcase },
@@ -22,6 +24,9 @@ export default function About() {
   );
 
   const [lead, ...rest] = profile.bio;
+  const quoteRef = useRef(null);
+  useScrollProgress(quoteRef, { start: 0.9, end: 0.5 });
+  const quoteWords = profile.quote.split(' ');
 
   return (
     <Container>
@@ -32,17 +37,40 @@ export default function About() {
 
           {/* stays in view while the story scrolls past it */}
           <figure
-            className="reveal max-w-lg lg:sticky lg:top-26 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-start"
+            className="reveal group relative max-w-lg lg:sticky lg:top-26 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-start"
             style={{ '--d': 1 }}
           >
-            <img
-              src={aboutPhoto}
-              alt={`Portrait of ${profile.name}`}
-              width="800"
-              height="1000"
-              decoding="async"
-              className="block aspect-4/5 w-full rounded-panel border border-rule object-cover lg:max-h-[calc(100dvh-8.5rem)]"
-            />
+            <div className="relative overflow-hidden rounded-panel border border-neon/30 shadow-[0_0_70px_-28px_var(--color-neon)]">
+              <img
+                src={aboutPhoto}
+                alt={`Portrait of ${profile.name}`}
+                width="800"
+                height="1000"
+                decoding="async"
+                className="block aspect-4/5 w-full object-cover transition-[scale] duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none lg:max-h-[calc(100dvh-8.5rem)]"
+              />
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-paper/85 to-transparent" />
+              <span aria-hidden="true" className="portrait-scan" />
+            </div>
+
+            {/* name card resting on the foot of the photo */}
+            <figcaption className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-neon/25 bg-paper/70 px-4 py-3 backdrop-blur-md sm:inset-x-4 sm:bottom-4">
+              <span className="leading-tight">
+                <span className="block font-display text-[1.05rem] font-bold tracking-[-0.01em]">{profile.name}</span>
+                <span className="mt-0.5 block text-[13px] text-ink-soft">
+                  {profile.role} · {profile.location}
+                </span>
+              </span>
+              {isFreelancing && (
+                <span className="inline-flex items-center gap-2 rounded-full bg-neon/12 px-3 py-1 text-[13px] font-semibold text-accent">
+                  <span aria-hidden="true" className="relative flex h-2 w-2">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-neon/70 motion-reduce:hidden" />
+                    <span className="relative h-2 w-2 rounded-full bg-neon" />
+                  </span>
+                  Open to work
+                </span>
+              )}
+            </figcaption>
           </figure>
 
           <div className="lg:col-start-2">
@@ -100,8 +128,22 @@ export default function About() {
         </div>
 
         <figure className="reveal-scroll mt-20 md:mt-32">
-          <blockquote className="max-w-[22ch] font-display text-[clamp(1.9rem,4.8vw,3.9rem)] leading-[1.08] font-bold tracking-[-0.03em] md:max-w-[26ch]">
-            “{profile.quote}”
+          {/* each word lights up in turn as the quote scrolls up the screen */}
+          <blockquote
+            ref={quoteRef}
+            className="max-w-[22ch] font-display text-[clamp(1.9rem,4.8vw,3.9rem)] leading-[1.08] font-bold tracking-[-0.03em] md:max-w-[26ch]"
+            style={{ '--n': quoteWords.length }}
+          >
+            <span className="sr-only">“{profile.quote}”</span>
+            <span aria-hidden="true">
+              {quoteWords.map((word, i) => (
+                <span key={`${word}-${i}`} className="quote-word" style={{ '--i': i }}>
+                  {i === 0 && '“'}
+                  {word}
+                  {i === quoteWords.length - 1 && '”'}{' '}
+                </span>
+              ))}
+            </span>
           </blockquote>
           <figcaption className="mt-6 text-[16px] text-ink-soft">{profile.name}</figcaption>
         </figure>
