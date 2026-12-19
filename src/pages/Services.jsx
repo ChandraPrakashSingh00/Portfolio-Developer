@@ -13,12 +13,12 @@ const reasons = [
   {
     icon: FiZap,
     title: 'Real products',
-    text: `${projects.length} live products, from an online store and a restaurant SaaS to a climate risk forecast.`,
+    text: `${projects.length} live products, from an online store and a wedding business website to a climate risk forecast.`,
   },
   {
     icon: FiCheckCircle,
     title: 'Accessible by default',
-    text: 'Keyboard support, clear contrast and screen reader labels: the same care that went into Shelf UI.',
+    text: 'Keyboard support, clear contrast and screen reader labels, built in from the start.',
   },
   {
     icon: FiMessageCircle,

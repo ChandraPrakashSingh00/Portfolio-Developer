@@ -4,7 +4,7 @@ import { Button, SlashList, hasUrl } from './ui';
 import { ProjectLinks } from './projectUi';
 import ProjectPreview from './ProjectPreview';
 
-/** A full-width panel for the Products page: the write-up beside a screenshot that runs off its edge. */
+/** A full-width panel for the Products page: the write-up beside the whole screenshot. */
 export default function ProjectPanel({ project, className = '' }) {
   const detailPath = `/products/${project.slug}`;
 
@@ -52,12 +52,14 @@ export default function ProjectPanel({ project, className = '' }) {
         tabIndex={-1}
         aria-hidden="true"
         data-cursor="View"
-        className="order-1 block overflow-hidden max-lg:border-b max-lg:border-rule lg:order-2 lg:pt-11"
+        className="order-1 block self-center p-3 pb-0 sm:p-4 sm:pb-0 lg:order-2 lg:p-6 lg:pl-0"
       >
-        <ProjectPreview
-          project={project}
-          className="transition-transform duration-500 ease-out lg:aspect-auto lg:h-full lg:min-h-110 lg:rounded-tl-2xl lg:border-t lg:border-l lg:border-rule lg:group-hover:-translate-x-1.5 motion-reduce:transition-none motion-reduce:lg:group-hover:translate-x-0"
-        />
+        <span className="block overflow-hidden rounded-xl border border-rule">
+          <ProjectPreview
+            project={project}
+            className="transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </span>
       </Link>
     </article>
   );

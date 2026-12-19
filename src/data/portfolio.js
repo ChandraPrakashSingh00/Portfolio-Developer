@@ -41,7 +41,7 @@ export const profile = {
   bio: [
     'Hello! I’m Chandra Prakash Singh, a software engineer from Greater Noida with a B.C.A in Computer Applications and a strong foundation in web development. I enjoy building scalable, user-friendly applications and I’m always learning new technologies.',
     'My journey started with an internship at DIGI GROUP in 2024, followed by a year as a full stack developer at Tirahuttech and a project with IIT Roorkee. Today I work with clients as a freelance developer.',
-    'Along the way I’ve built products like Shelf UI, an open-source React component library, and Menuo, a digital menu platform for restaurants. My goal is to keep working on meaningful products and grow as a full stack developer.',
+    'Along the way I’ve built products like HSRIF, a heat stress risk forecast for Delhi, and BlueMart, a multi-category online store. My goal is to keep working on meaningful products and grow as a full stack developer.',
   ],
   quote: 'Technology is best when it brings people together and creates real value.',
 };
@@ -112,45 +112,25 @@ export const projects = [
     githubUrl: '',
   },
   {
-    slug: 'shelf-ui',
-    title: 'Shelf UI',
-    category: 'Open-Source React Library',
+    slug: 'itstudyhub',
+    title: 'ITStudyHub',
+    category: 'E-Learning Platform',
     summary:
-      'An accessible, open-source React component library: 50 components, light and dark themes and design tokens.',
+      'A learning hub for IT students, with notes, practice papers, tutorials, timed quizzes, interview prep and a doubt forum in one place.',
     description:
-      'Shelf UI is an open-source React component library published on npm as shelf-ui-react. Its 50 components follow the WAI-ARIA Authoring Practices for keyboard support and focus management, light and dark themes switch with a single attribute, and design tokens re-brand everything through a few CSS variables. It has no runtime dependencies besides React, is SSR-safe for the Next.js App Router, and comes with a documentation site with guides, a blog and a changelog.',
-    tags: ['React', 'Design Tokens', 'Accessibility', 'npm'],
-    stack: ['React', 'Vite', 'React Router', 'CSS Variables', 'WAI-ARIA', 'npm'],
+      'ITStudyHub brings everything a BCA, MCA or B.Tech student studies from into one place. Notes, papers and tutorials are organised by subject and open in a built-in reader, and timed quizzes explain every answer after they are submitted. Students ask questions in a doubt forum, prepare with technical and HR interview questions, track their progress and climb a weekly leaderboard. Teachers add notes and quizzes, and an admin panel manages content, users, notices, reports and payments. Studying starts free; Pro and Premium plans add practice papers for every subject and an AI helper for note summaries and doubt answers, paid once over UPI with no auto-renewal.',
+    tags: ['React', 'REST API', 'AI Helper', 'UPI Payments'],
+    stack: ['React', 'Vite', 'React Router', 'Custom CSS', 'CSS Variables', 'REST API', 'UPI'],
     features: [
-      '50 accessible components',
-      'Light and dark themes',
-      'Design tokens to match any brand',
-      'No runtime dependencies besides React',
-      'Docs, guides and changelog',
+      'Notes, papers and tutorials by subject',
+      'Timed quizzes with instant results and explanations',
+      'Doubt forum, interview prep and leaderboard',
+      'AI helper for note summaries and doubt answers',
+      'Free, Pro and Premium plans paid over UPI',
+      'Admin panel, and light and dark themes',
     ],
-    image: 'shelf-ui.webp',
-    liveUrl: 'https://shelfui.chandradev.in',
-    githubUrl: 'https://github.com/ChandraPrakashSingh00/Shelf-UI',
-  },
-  {
-    slug: 'menuo',
-    title: 'Menuo',
-    category: 'Restaurant SaaS',
-    summary:
-      'A SaaS for restaurants to build digital menus, print branded QR codes and update prices in real time. Guests need no app.',
-    description:
-      'Menuo replaces printed menus with a digital menu that restaurants control from a phone or laptop. Owners organise dishes into categories with photos, prices and dietary tags, generate high-resolution QR codes in their brand colours as PNG or SVG, and mark dishes sold out so every table sees the change instantly. Guests open the menu in any phone browser with no app or login, and owners see daily menu views and their busiest hours. Restaurants start on a 7-day free trial and move to Starter or Pro plans billed through Razorpay.',
-    tags: ['React', 'Tailwind CSS', 'Razorpay', 'QR Codes'],
-    stack: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'Axios', 'Razorpay'],
-    features: [
-      'Menu builder with categories, photos and dietary tags',
-      'Branded QR codes as PNG or SVG',
-      'Real-time prices and sold-out dishes',
-      'Menu analytics: daily views and busy hours',
-      'Free trial and Razorpay subscriptions',
-    ],
-    image: 'menuo.webp',
-    liveUrl: 'https://menuo-five.vercel.app',
+    image: 'itstudyhub.webp',
+    liveUrl: 'https://itstudyhubweb.vercel.app',
     githubUrl: '',
   },
   {
@@ -423,7 +403,7 @@ export const services = [
     icon: FiLayers,
     summary: 'Full stack web applications, dashboards and SaaS products, from the first screen to deployment.',
     description:
-      'When an idea needs more than a website — user accounts, data, dashboards, payments — I build it as a complete web application. React or Next.js on the front, Node.js and Express behind it, and a database that fits the data. HSRIF turns climate forecasts into a personal heat risk dashboard; Menuo lets restaurants run their menus as a subscription product.',
+      'When an idea needs more than a website — user accounts, data, dashboards, payments — I build it as a complete web application. React or Next.js on the front, Node.js and Express behind it, and a database that fits the data. HSRIF turns climate forecasts into a personal heat risk dashboard; ITStudyHub gives IT students notes, quizzes and a doubt forum, with paid plans on top.',
     idealFor: 'Startups and businesses that need a custom tool, dashboard or SaaS product.',
     deliverables: [
       'Dashboards and admin panels',
@@ -434,7 +414,7 @@ export const services = [
       'Deployment and handover',
     ],
     tech: ['React', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL'],
-    projects: ['hsrif', 'menuo'],
+    projects: ['hsrif', 'itstudyhub'],
     topic: 'Web app',
   },
   {
@@ -483,7 +463,7 @@ export const services = [
     icon: FiPenTool,
     summary: 'Designs turned into accessible, pixel-careful React interfaces and reusable component libraries.',
     description:
-      'Good interfaces are consistent, accessible and easy to extend. I turn Figma designs into React components that work with a keyboard and a screen reader, switch between light and dark themes, and re-brand through design tokens. Shelf UI, my open-source library of 50 accessible components, is the same approach packaged for anyone to use.',
+      'Good interfaces are consistent, accessible and easy to extend. I turn Figma designs into React components that work with a keyboard and a screen reader, switch between light and dark themes, and re-brand through design tokens.',
     idealFor: 'Teams with a design to build, or a product whose interface needs a consistent system.',
     deliverables: [
       'Figma designs built in React',
@@ -494,7 +474,7 @@ export const services = [
       'Animations and micro-interactions',
     ],
     tech: ['React', 'Tailwind CSS', 'JavaScript', 'CSS3', 'Figma'],
-    projects: ['shelf-ui'],
+    projects: [],
     topic: 'Freelance work',
   },
   {

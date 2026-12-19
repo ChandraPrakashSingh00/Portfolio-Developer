@@ -7,12 +7,11 @@ import HeroPortrait from '../components/HeroPortrait';
 import Achievements from '../components/Achievements';
 import AtAGlance from '../components/AtAGlance';
 import ServiceRows from '../components/ServiceRows';
-import { CtaPanel } from '../components/serviceUi';
+import { CtaPanel, CustomProjectCard } from '../components/serviceUi';
 import DecodeWord from '../components/DecodeWord';
 import { experience, profile, projects } from '../data/portfolio';
 
-// Wide and narrow cards trade places from row to row.
-const cardSpans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
+const featured = projects.slice(0, 4);
 
 const isFreelancing = experience.some((job) => job.current && job.type === 'Freelance');
 
@@ -93,15 +92,23 @@ export default function Home() {
             Featured Products
           </SectionHeading>
 
-          <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
-            {projects.slice(0, 4).map((project, i) => (
+          <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 lg:gap-6">
+            {featured.map((project, i) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
-                className={`reveal-scroll ${cardSpans[i]}`}
+                className="reveal-scroll"
                 style={{ '--d': i % 2 }}
               />
             ))}
+            {/* an odd one out gets a partner, so the row stays even */}
+            {featured.length % 2 === 1 && (
+              <CustomProjectCard
+                title="Your project could be next."
+                className="reveal-scroll"
+                style={{ '--d': 1 }}
+              />
+            )}
           </div>
         </section>
 

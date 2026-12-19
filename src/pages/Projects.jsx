@@ -5,7 +5,7 @@ import { projects } from '../data/portfolio';
 export default function Projects() {
   usePageTitle(
     'Products',
-    'Featured products by Chandra Prakash Singh — HSRIF, a heat stress risk forecast for Delhi; BlueMart, a multi-category e-commerce platform; Shelf UI, an open-source React component library; Menuo, digital menus for restaurants; and H.K Wedding Events, a wedding decoration and catering website.',
+    'Featured products by Chandra Prakash Singh — HSRIF, a heat stress risk forecast for Delhi; BlueMart, a multi-category e-commerce platform; ITStudyHub, a learning hub for IT students; and H.K Wedding Events, a wedding decoration and catering website.',
   );
 
   return (
